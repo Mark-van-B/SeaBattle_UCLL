@@ -44,7 +44,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
             _clickLogger = new bool[_game.BoardSize, _game.BoardSize, 2];
 
-            await LoadBoats();
+            await LoadBoats();   
             _game.Boats.Sort(); // See Models/Boat.cs and https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
         }

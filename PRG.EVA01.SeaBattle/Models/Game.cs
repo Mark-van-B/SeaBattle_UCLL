@@ -17,7 +17,7 @@ namespace PRG.EVA01.SeaBattle.Models
             set 
             {
                 if (value >= 2) _boardSize = value;
-                else value = 6;
+                else _boardSize = 6;
             }
         }
 
@@ -47,16 +47,16 @@ namespace PRG.EVA01.SeaBattle.Models
 
         public Game()
         {
-            this.Id = new Random().Next(0, 100) * new Random().Next(0, 100);
-            this.Boats = new();
-            this.PlayerName = "Player 1";
-            this.StartedPlayingOn = DateTime.Now;
-            this.AmountOfBoats = 3;
-            this.BoardSize = 6;
-            this.MaximumAttempts = 10;
-            this.AttemptsRemaining = MaximumAttempts;
+            //this.Id = new Random().Next(0, 100) * new Random().Next(0, 100);
+            //this.Boats = new();
+            //this.PlayerName = "Player 1";
+            //this.StartedPlayingOn = DateTime.Now;
+            //this.AmountOfBoats = 3;
+            //this.BoardSize = 6;
+            //this.MaximumAttempts = 10;
+            //this.AttemptsRemaining = MaximumAttempts;
         }
-       
+
         public Game(string playerName, int boardSize, int amountOfStartingBoats, int maximumAttempts)
         {
             this.Id = new Random().Next(0, 100) * new Random().Next(0, 100);
