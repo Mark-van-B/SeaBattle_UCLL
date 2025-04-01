@@ -1,0 +1,21 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    int boatsRemaining = Model.AmountOfBoats - ViewBag.AmountOfSunkBoats;
+}
+
+<h1>Game Over</h1>
+
+@if (boatsRemaining == 0)
+{
+    <h4 style="color: green"><b>Congratulations, you won!</b></h4>
+    <p>Player: @Model.PlayerName <br /> Score: @ViewBag.Score</p>
+}
+else
+{
+    <h4 style="color:red"><b>Git Gud, lol</b></h4>
+    <p>Player: @Model.PlayerName <br /> Score: - 999999</p>
+}
+
+<p> <input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle")'" style="background: gold" /></p>

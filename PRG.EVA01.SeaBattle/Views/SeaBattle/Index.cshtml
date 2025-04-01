@@ -1,0 +1,59 @@
+﻿@model PRG.EVA01.SeaBattle.Models.Game
+
+
+@if (ViewBag.NewGame == true)
+{
+    <div id="SeaBattleIndex">
+
+        <form asp-action="StartNewGame">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-10">
+                <div class="form-group" id="NewGameForm">
+                    <h2>Game Settings</h2>
+                    <div>
+                        <label for="PlayerName">Player Name:</label>
+
+                        <input asp-for="PlayerName" value="Player 1" class="text-danger" />
+                        @* ' value = "Player 1" ' has been pulled from https://stackoverflow.com/q/3610540. I wanted the default PlayerName in there, 
+                    but without already having to create a new Game.*@
+
+                        <span asp-validation-for="PlayerName" class="text-danger"></span>
+                        <p></p>
+                        <label for="BoardSize">📈Board Size: </label>
+                        <input asp-for="BoardSize" value="6" class="text-danger" />
+                        <span asp-validation-for="BoardSize" class="text-danger"></span>
+                        <p></p>
+                    </div>
+                    <div>
+                        <label for="AmountOfBoats">🚢Amount of boats:</label>
+                    <input asp-for="AmountOfBoats" value="3" class="text-danger" />
+                    <span asp-validation-for="AmountOfBoats" class="text-danger"></span>
+                    <p></p>
+                        <label for="MaximumAttempts">💣Attempts:</label>
+                    <input asp-for="MaximumAttempts" value="10" class="text-danger" />
+                    <span asp-validation-for="MaximumAttempts" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Start New Game" id="NewGame" />
+                </div>
+            </div>
+        </form>
+
+        @if (Model != null)
+        {
+            <p> <input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle")'" style="background: gold" /></p>
+        }
+    </div>
+}
+
+
+else
+{
+    <div id="SeaBattleButtons">
+        <input type="button" value="Continue Game" onclick="location.href='@Url.Action("ContinueGame", "SeaBattle")'" id="StartGame" />
+        <input type="button" value="New Game" onclick="location.href='@Url.Action("NewGame", "SeaBattle")'" id="NewGame" />
+    </div>
+}
+
+
