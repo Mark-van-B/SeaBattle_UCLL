@@ -16,8 +16,8 @@ namespace PRG.EVA01.SeaBattle.Models
             get { return _boardSize; }
             set 
             {
-                if (value >= 2) _boardSize = value;
-                else _boardSize = 6;
+                if (value < 2) _boardSize = 6;
+                else _boardSize = value;
             }
         }
 
