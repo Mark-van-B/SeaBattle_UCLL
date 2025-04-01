@@ -39,7 +39,9 @@ namespace PRG.EVA01.SeaBattle.Models
             set 
             {
                 if (value > BoardSize * BoardSize) _amountOfBoats = BoardSize * BoardSize;
-                else _amountOfBoats = value; }
+                else if (value < 1) _amountOfBoats = 1;
+                else _amountOfBoats = value; 
+            }
         }
 
 
