@@ -21,16 +21,6 @@ namespace PRG.EVA01.SeaBattle.Models
             }
         }
 
-        private int _maximumAttempts;
-        public int MaximumAttempts
-        {
-            get { return _maximumAttempts; }
-            set 
-            {
-                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats;
-                else _maximumAttempts = value; 
-            }
-        }
 
         private int _amountOfBoats;
         public int AmountOfBoats
@@ -44,6 +34,16 @@ namespace PRG.EVA01.SeaBattle.Models
             }
         }
 
+        private int _maximumAttempts;
+        public int MaximumAttempts
+        {
+            get { return _maximumAttempts; }
+            set 
+            {
+                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats;
+                else _maximumAttempts = value; 
+            }
+        }
 
         public Game()
         {
