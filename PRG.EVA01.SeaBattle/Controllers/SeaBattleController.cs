@@ -11,14 +11,21 @@ namespace PRG.EVA01.SeaBattle.Controllers
     public class SeaBattleController : Controller
     {
         private static Game _game;
-        private static bool[,,] _clickLogger; 
+        private static bool[,,] _clickLogger;
+        private readonly SeaBattleDbContext _context;
+
+        public SeaBattleController(SeaBattleDbContext context)
+        {
+            _context = context;
+        }
+
 
         //
         // public IActionResults
         //
 
         /// <summary>
-        /// The main menu, through .
+        /// The game's main menu.
         /// </summary>
         /// <returns>A View with the game as Model.</returns>
         public IActionResult Index()
@@ -28,9 +35,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
 
         /// <summary>
-        /// Resets all the Controller's Fields.
+        /// Allows the creation of a new game through presenting the form with game settings.
         /// </summary>
-        /// <returns>A ThrowBomb action without parameters.</returns>
+        /// <returns></returns>
         public IActionResult NewGame()
         {
             // This makes the game setup form reappear in SeaBattle/Index.cshtml. If the StartNewGame() is called upon, only then will a new game start! 
@@ -38,6 +45,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
             return View("Index", _game);
         }
 
+        /// <summary>
+        /// Resets the controller's parameters, and makes new ones according to the inputs from the New Game form.
+        /// </summary>
+        /// <param name="game"></param>
+        /// <returns>The View of the new game itself.</returns>
         [HttpPost]
         public async Task<IActionResult> StartNewGame(Game game)
         {
@@ -81,6 +93,10 @@ namespace PRG.EVA01.SeaBattle.Controllers
             else return View(_game);
         }
 
+        /// <summary>
+        /// Calculates the details to be shown on the post-game View.
+        /// </summary>
+        /// <returns></returns>
         public IActionResult EndGame()
         {
             ViewBag.Score = CalculateScore();
@@ -91,6 +107,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         //
         // private methods:
         //
+
         /// <summary>
         /// Holds and employs the custom scoring formula.
         /// </summary>
@@ -193,7 +210,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             int letterToInt = letterToChar - 65; 
             int numberToInt = int.Parse(thisLocation.Number)-1; // No safety installed because this happens after the InputChecker().
 
-            if (!_clickLogger[letterToInt, numberToInt, 0]) _game.AttemptsRemaining--;
+            if (!_clickLogger[letterToInt, numberToInt, 0]) _game.AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
 
             _clickLogger[letterToInt, numberToInt, 0] = true; // constant because the button got clicked.
             _clickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.

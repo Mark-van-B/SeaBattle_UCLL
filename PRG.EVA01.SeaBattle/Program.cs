@@ -1,4 +1,6 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.EntityFrameworkCore;
+using PRG.EVA01.SeaBattle.Models;
 
 namespace PRG.EVA01.SeaBattle
 {
@@ -10,6 +12,11 @@ namespace PRG.EVA01.SeaBattle
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            var connectionstring =
+                builder.Configuration.GetConnectionString("DefaultConnection");
+                builder.Services.AddDbContext<SeaBattleDbContext>(options =>
+                options.UseSqlServer(connectionstring));
 
             var app = builder.Build();
 
