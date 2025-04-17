@@ -71,7 +71,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
 
         /// <summary>
-        /// Validates input, updates _clickLogger, and updates the game for any sunk boats.
+        /// Validates input, updates everything, and continues the game if the last attempt didn't end it.
         /// </summary>
         /// <param name="letter"></param>
         /// <param name="number"></param>
