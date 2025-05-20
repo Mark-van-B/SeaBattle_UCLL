@@ -55,28 +55,30 @@
 
 <hr />
 
+<div id="GameBoardWrapper">
 
-<div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize;">
+    <div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize;">
 
-    @for (int i = 0; i < Model.BoardSize; i++)
-    {
-        for (int j = 0; j < Model.BoardSize; j++)
+        @for (int i = 0; i < Model.BoardSize; i++)
         {
-            char letter = Convert.ToChar(i + 65);
-            int number = j + 1;
-            string buttonColour = "";
+            for (int j = 0; j < Model.BoardSize; j++)
+            {
+                char letter = Convert.ToChar(i + 65);
+                int number = j + 1;
+                string buttonColour = "";
             
-            // if it's a hit:
-            if (ViewBag.Clicklogger[i, j, 0] && ViewBag.Clicklogger[i, j, 1]) buttonColour = "background-color: lightcoral;";
-            // if it's a miss:
-            else if (ViewBag.Clicklogger[i, j, 0] && !ViewBag.Clicklogger[i, j, 1]) buttonColour = "background-color: lightgreen;"; 
+                // if it's a hit:
+                if (Model.ClickLogger[i, j, 0] && Model.ClickLogger[i, j, 1]) buttonColour = "background-color: lightcoral;";
+                // if it's a miss:
+                else if (Model.ClickLogger[i, j, 0] && !Model.ClickLogger[i, j, 1]) buttonColour = "background-color: lightgreen;"; 
 
-            <div>
-                <a asp-controller="SeaBattle"
-                   asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
-            </div>
+                <div>
+                    <a asp-controller="SeaBattle"
+                    asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
+                </div>
+            }
         }
-    }
+    </div>
 </div>
  
        

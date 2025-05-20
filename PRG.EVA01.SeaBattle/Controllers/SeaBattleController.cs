@@ -11,7 +11,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
     public class SeaBattleController : Controller
     {
         private static Game _game;
-        private static bool[,,] _clickLogger;
+        //private static bool[,,] _clickLogger;
         private readonly SeaBattleDbContext _context;
 
         public SeaBattleController(SeaBattleDbContext context)
@@ -54,10 +54,12 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> StartNewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _clickLogger = new bool[_game.BoardSize, _game.BoardSize, 2];
+            //_clickLogger = new bool[_game.BoardSize, _game.BoardSize, 2];
 
             await LoadBoats();   
             _game.Boats.Sort(); // See Models/Boat.cs and https://stackoverflow.com/a/14161210
+
+            // CreateGameLog(_game);
             return RedirectToAction("ThrowBomb");
         }
 
@@ -83,12 +85,15 @@ namespace PRG.EVA01.SeaBattle.Controllers
             ViewBag.BombingResult = CheckBombingResult(letter, number);
             ViewBag.Location = thisLocation;
             ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
-            ViewBag.Clicklogger = _clickLogger;
+            //ViewBag.Clicklogger = _clickLogger;
             ViewBag.GridSize = SetGameBoardSize(_game.BoardSize);
+
+            //UpdateGameLog();
 
             if (_game.AttemptsRemaining == 0 || _game.CountSunkBoats() == _game.AmountOfBoats)
                 {
-                return RedirectToAction("Endgame", _game);
+                 _game.IsOngoing = false;
+                 return RedirectToAction("Endgame", _game);
                 }
             else return View(_game);
         }
@@ -136,12 +141,12 @@ namespace PRG.EVA01.SeaBattle.Controllers
             else if (_game.InputChecker(letter, number) == false) return "Invalid attempt";
             else if (_game.CheckLocationForBoats(thisLocation) == false)
             {
-                UpdateClickLogger_And_RemainingAttempts(thisLocation, false);
+                _game.UpdateClickLogger_And_RemainingAttempts(thisLocation, false);
                 return "Miss :(";
             }
             else
             {
-                UpdateClickLogger_And_RemainingAttempts(thisLocation, true);
+                _game.UpdateClickLogger_And_RemainingAttempts(thisLocation, true);
                 _game.SinkBoat(_game.GetBoatByLocation(thisLocation));
                 return "Hit!!!";
             }
@@ -204,16 +209,16 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         /// <param name="thisLocation">The location tied to to the pressed button.</param>
         /// <param name="hitOrMiss"></param>
-        private void UpdateClickLogger_And_RemainingAttempts(Location thisLocation, bool hitOrMiss)
-        {
-            char letterToChar = Convert.ToChar(thisLocation.Letter);
-            int letterToInt = letterToChar - 65; 
-            int numberToInt = int.Parse(thisLocation.Number)-1; // No safety installed because this happens after the InputChecker().
+        //private void UpdateClickLogger_And_RemainingAttempts(Location thisLocation, bool hitOrMiss)
+        //{
+        //    char letterToChar = Convert.ToChar(thisLocation.Letter);
+        //    int letterToInt = letterToChar - 65; 
+        //    int numberToInt = int.Parse(thisLocation.Number)-1; // No safety installed because this happens after InputChecker().
 
-            if (!_clickLogger[letterToInt, numberToInt, 0]) _game.AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
+        //    if (!_game.ClickLogger[letterToInt, numberToInt, 0]) _game.AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
 
-            _clickLogger[letterToInt, numberToInt, 0] = true; // constant because the button got clicked.
-            _clickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.
-        }
+        //    _game.ClickLogger[letterToInt, numberToInt, 0] = true; // constant because the button got clicked.
+        //    _game.ClickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.
+        //}
     }
 }

@@ -144,13 +144,17 @@ body {
             padding-left: 5px;
         }
 
+
 #GameBoard {
+    box-sizing: border-box;
     display: inline-grid;
+    position: relative;
     max-width: 60%;
     max-height:440px;
-    overflow: hidden;
-    overflow: scroll;
+/*    overflow: hidden;*/
+/*    overflow: auto;*/
     align-self: center;
+    justify-content: center;    
     margin: 20px 0px 0px 0px;
     background-color: rgb(110, 192, 220);
     align-items: center;
@@ -210,7 +214,7 @@ body {
     left: 85%;
     right: 1%;
     bottom: 85%;
-    z-index: 99;
+/*    z-index: 99;*/
     background: lightblue;
     color: white;
     list-style: none;
@@ -221,6 +225,58 @@ body {
     transform: translateY(0);
 }
 
+
+/*      Animated Border CSS         */
+
+
+@property --angle{ /* Alternative to variable */
+    syntax: '<angle>'; /* This controls the acceptable values: "angle" = number + "deg" */
+    initial-value: 0deg;
+    inherits: false;
+}
+
+#GameBoard::after, #GameBoard::before{
+    box-sizing: content-box;    
+    overflow: visible;
+    content: '';
+    position: absolute;
+    height: calc(100% + 5px);
+    width: calc(100% + 5px);
+    /* The next two lines put the top left corner of the ::after dead-center */
+    top: 50%;
+    left: 50%;
+    /* Move the element to align perfectly with .card */
+    translate: -50% -50%;
+    /* Now to move the ::after to the background*/ 
+    z-index: -1;
+    /*This paddding controls the thickness of the borrder! */
+    padding: 7px;
+    /* Padding CSS goodness goes here: */ 
+    border-radius: 17px;
+    /* conic gradient is like linear, but goes clockwise. First color gets repeated to smoothen the top part */
+    background-image: conic-gradient(
+        from var(--angle),
+         transparent 33%, 
+        /*#ff4545,*/
+        #00ff99
+       /* #006aff,
+       #ff0095,
+       #ff4545*/
+    );    
+    animation: 4s spin linear infinite;
+}
+#GameBoard::before{
+    filter: blur(2rem);
+    opacity: 0.5;
+}
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
 
 
 
