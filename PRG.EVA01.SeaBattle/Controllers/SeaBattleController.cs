@@ -11,7 +11,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
     public class SeaBattleController : Controller
     {
         private static Game _game;
-        //private static bool[,,] _clickLogger;
         private readonly SeaBattleDbContext _context;
 
         public SeaBattleController(SeaBattleDbContext context)
@@ -54,12 +53,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> StartNewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            //_clickLogger = new bool[_game.BoardSize, _game.BoardSize, 2];
 
             await LoadBoats();   
-            _game.Boats.Sort(); // See Models/Boat.cs and https://stackoverflow.com/a/14161210
-
-            // CreateGameLog(_game);
+            _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
         }
 
@@ -88,7 +84,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
             //ViewBag.Clicklogger = _clickLogger;
             ViewBag.GridSize = SetGameBoardSize(_game.BoardSize);
 
-            //UpdateGameLog();
 
             if (_game.AttemptsRemaining == 0 || _game.CountSunkBoats() == _game.AmountOfBoats)
                 {

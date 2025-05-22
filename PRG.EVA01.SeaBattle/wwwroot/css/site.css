@@ -149,15 +149,15 @@ body {
     box-sizing: content-box;
     display: inline-grid;
 /*    position: relative;*/
-    max-width: 590px;
-    max-height: 469px;
+    max-width: 414px;
+    max-height: 404px;
     overflow: auto;
     align-self: flex-start;
     justify-content: left;    
     margin: 0px;
-    background-color: rgb(110, 192, 220);
+/*    background-color: rgb(110, 192, 220);*/
     align-items: center;
-    border: solid 3px black;
+/*    border: solid 3px black;*/
     border-radius: 15px;
     padding: 6px;
 }
@@ -184,6 +184,7 @@ body {
                 cursor: pointer;
                 background-color: orange;
                 cursor: pointer;
+                z-index: 2;
             }
 
 
@@ -232,18 +233,20 @@ body {
     position: relative;
     display: inline-flex;
     max-width: 100%;
-    align-self: center;
-    justify-content: center;
-    margin: 20px auto;
+    margin: 20px 0px 0px 30px;
     align-items: center;
-/*    border: 2px dashed darkgreen;
-    background-color: rgba(10,46,18,100);*/
-    /*border-radius: 500px;*/
-    /*padding: 90px;*/
-    border-radius: 25px;
-    padding: 10px;
+/*    border: 2px dashed darkgreen;*/
+/*    background-color: rgba(10,46,18,100);*/
+    background-image: url(../Images/radar-306289_1280.png);
+    background-position: center;    
+    background-clip: border-box;
+    border-radius: 666px;
+    padding: 120px;
+/*    border-radius: 25px;
+    padding: 10px;*/
     overflow: hidden;
-}
+    z-index: 0;
+    }
 
 
 @property --angle{ /* Alternative to variable */
@@ -252,8 +255,8 @@ body {
     inherits: false;
 }
 
-#GameBoardWrapper::after, #GameBoardWrapper::before{
-    box-sizing: content-box;    
+#GameBoardWrapper::after, #GameBoardWrapper::before {
+    box-sizing: content-box;
     content: '';
     position: absolute;
     height: calc(100% + 5px);
@@ -263,23 +266,22 @@ body {
     left: 50%;
     /* Move the element to align perfectly with .card */
     translate: -50% -50%;
-    /* Now to move the ::after to the background*/ 
+    /* Now to move the ::after to the background*/
     z-index: -1;
     /*This paddding controls the thickness of the borrder! */
     padding: 7px;
-    /* Padding CSS goodness goes here: */ 
+    /* Padding CSS goodness goes here: */
     border-radius: 17px;
     /* conic gradient is like linear, but goes clockwise. First color gets repeated to smoothen the top part */
-    background-image: conic-gradient(
-        from var(--angle),
-         transparent 33%, 
-        /*#ff4545,*/
-        #00ff99
-       /* #006aff,
+    background-image: conic-gradient( from var(--angle), transparent 33%,
+    /*#ff4545,*/
+    rgba(0, 255, 153, 0.5)
+    /* #006aff,
        #ff0095,
        #ff4545*/
     );
-        animation: 4s spin linear infinite;
+    animation: 4s spin linear infinite;
+    z-index: -1;
 }
 #GameBoardWrapper::before{
     filter: blur(2rem);
