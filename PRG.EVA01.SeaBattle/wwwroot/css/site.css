@@ -1,3 +1,6 @@
+:root {
+    --dataBackgroundColour: rgba(0, 225, 175, 0.7);
+}
 html {
   font-size: 14px;
 }
@@ -94,11 +97,22 @@ body {
 #MainGrid {
     display: grid;
     grid-template-columns: repeat(30, 1fr); /* 30 columns, a nice number to count with! */
+    row-gap: 10em;
 }
 
+/* CSS of the game stats */
+
+
+#GameStatsWrapper {
+    grid-column: 1/span 6;
+    display: inline-grid;
+}
 #GameStats {
+    margin: 10px;
+    display: inline-grid;
+    grid-row: 1;
     grid-column: 1 / span 6;
-    background-color: rgb(204, 243, 255);
+    background-color: var(--dataBackgroundColour);
     color: black;
     padding: 5px;
     border: solid 1px black;
@@ -109,8 +123,10 @@ body {
     }
 
 #BombInfo {
-    grid-column: 8/ span 6;
-    background-color: rgb(204, 243, 255);
+    margin: 10px;
+    grid-column: 1/ span 6;
+    grid-row: 2;
+    background-color: var(--dataBackgroundColour);
     color: black;
     padding: 5px;
     border: solid 1px black;
@@ -122,8 +138,10 @@ body {
 
 
 #CheatSheet {
-    grid-column: 15/ span 4;
-    background-color: rgb(204, 243, 255);
+    margin: 10px;
+    grid-column: 1/ span 5;
+    grid-row: 3;
+    background-color: var(--dataBackgroundColour);
     color: black;
     padding: 5px;
     gap: 20px;
@@ -152,8 +170,8 @@ body {
     max-width: 414px;
     max-height: 404px;
     overflow: auto;
-    align-self: flex-start;
-    justify-content: left;    
+    align-self: center;
+    justify-content: center;    
     margin: 0px;
 /*    background-color: rgb(110, 192, 220);*/
     align-items: center;
@@ -229,24 +247,26 @@ body {
 /*      Animated Border CSS         */
 
 #GameBoardWrapper {
+    grid-column: 8/ span 16;
+    grid-row: 1/ span 2;;
     box-sizing: content-box;
     position: relative;
     display: inline-flex;
     max-width: 100%;
-    margin: 20px 0px 0px 30px;
-    align-items: center;
-/*    border: 2px dashed darkgreen;*/
-/*    background-color: rgba(10,46,18,100);*/
+/*    align-items: center;*/
+    /*    border: 2px dashed darkgreen;*/
+    /*    background-color: rgba(10,46,18,100);*/
     background-image: url(../Images/radar-306289_1280.png);
-    background-position: center;    
-    background-clip: border-box;
+    background-position: center;
     border-radius: 666px;
     padding: 120px;
-/*    border-radius: 25px;
+    /*    border-radius: 25px;
     padding: 10px;*/
     overflow: hidden;
     z-index: 0;
-    }
+    justify-content: space-around;
+    translate: 0 -8%;
+}
 
 
 @property --angle{ /* Alternative to variable */
