@@ -78,7 +78,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>The updated game state to the View.</returns>
-        public IActionResult ThrowBomb(string letter, string number)
+        public IActionResult ThrowBomb(string letter, string number, string? id)
         {
             Location thisLocation = new Location { Letter = letter, Number = number };
 
@@ -189,19 +189,13 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
 
         /// <summary>
-        /// Fills a string with boardSize amounts of "auto ", to render the right amount of columns.
+        /// Set the value for "grid-template-columns" of the game board's CSS.
         /// </summary>
         /// <param name="boardSize"></param>
-        /// <returns>A string containing the right amount of "auto ".</returns>
+        /// <returns> The amount of columns, automatically resized, that will go into the game board element.</returns>
         private string SetGameBoardSize(int boardSize)
         {
-            string size = "";
-            for (int i = 0; i < boardSize; i++)
-            {
-                size += "auto ";
-            }
-
-            return size;
+            return $"repeat({boardSize}, auto)";
         }
 
         /// <summary>

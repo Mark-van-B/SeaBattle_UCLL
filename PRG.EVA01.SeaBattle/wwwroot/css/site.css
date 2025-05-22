@@ -146,21 +146,20 @@ body {
 
 
 #GameBoard {
-    box-sizing: border-box;
+    box-sizing: content-box;
     display: inline-grid;
-    position: relative;
-    max-width: 60%;
-    max-height:440px;
-/*    overflow: hidden;*/
-/*    overflow: auto;*/
-    align-self: center;
-    justify-content: center;    
-    margin: 20px 0px 0px 0px;
+/*    position: relative;*/
+    max-width: 590px;
+    max-height: 469px;
+    overflow: auto;
+    align-self: flex-start;
+    justify-content: left;    
+    margin: 0px;
     background-color: rgb(110, 192, 220);
     align-items: center;
     border: solid 3px black;
     border-radius: 15px;
-    padding: 4px;
+    padding: 6px;
 }
 
     #GameBoard div {
@@ -228,6 +227,24 @@ body {
 
 /*      Animated Border CSS         */
 
+#GameBoardWrapper {
+    box-sizing: content-box;
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    align-self: center;
+    justify-content: center;
+    margin: 20px auto;
+    align-items: center;
+/*    border: 2px dashed darkgreen;
+    background-color: rgba(10,46,18,100);*/
+    /*border-radius: 500px;*/
+    /*padding: 90px;*/
+    border-radius: 25px;
+    padding: 10px;
+    overflow: hidden;
+}
+
 
 @property --angle{ /* Alternative to variable */
     syntax: '<angle>'; /* This controls the acceptable values: "angle" = number + "deg" */
@@ -235,9 +252,8 @@ body {
     inherits: false;
 }
 
-#GameBoard::after, #GameBoard::before{
+#GameBoardWrapper::after, #GameBoardWrapper::before{
     box-sizing: content-box;    
-    overflow: visible;
     content: '';
     position: absolute;
     height: calc(100% + 5px);
@@ -262,10 +278,10 @@ body {
        /* #006aff,
        #ff0095,
        #ff4545*/
-    );    
-    animation: 4s spin linear infinite;
+    );
+        animation: 4s spin linear infinite;
 }
-#GameBoard::before{
+#GameBoardWrapper::before{
     filter: blur(2rem);
     opacity: 0.5;
 }
