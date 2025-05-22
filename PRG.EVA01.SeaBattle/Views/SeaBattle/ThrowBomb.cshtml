@@ -13,51 +13,48 @@
     if (Model.BoardSize > 6) gameBoardAlignment = "flex-start";
 }
 
-    <p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;" /></p>
+<p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;margin-left: 10px;" /></p>
 
+<div id="MainGrid">
 
-    <section id="MainGrid">
+    <section id="GameStatsWrapper">
+        <div id="GameStats">
+            <h3>Sea Battle</h3>
+            <ul>
+                <li>Game ID: @Model.Id</li>
+                <li>Player: <b>@Model.PlayerName</b></li>
+                <li>
+                    Start: @Model.StartedPlayingOn.ToString("HH:mm:ss")
+                    <br />
+                    @Model.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
+                </li>
+            </ul>
+        </div>
 
-        <div id="GameStatsWrapper">
-            <div id="GameStats">
-                <h3>Sea Battle</h3>
-                <ul>
-                    <li>Game ID: @Model.Id</li>
-                    <li>Player: <b>@Model.PlayerName</b></li>
-                    <li>
-                        Start: @Model.StartedPlayingOn.ToString("hh:mm:ss")
-                        <br />
-                        @Model.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
-                    </li>
-                </ul>
-            </div>
+        <div id="BombInfo">
+            <h3>Bomb Info:</h3>
+            <ul>
+                <li>Location: @ViewBag.Location.Letter / @ViewBag.Location.Number</li>
+                <li>Result: <b>@ViewBag.BombingResult</b></li>
+                <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
+                <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
 
-            <div id="BombInfo">
-                <h3>Bomb Info:</h3>
-                <ul>
-                    <li>Location: @ViewBag.Location.Letter / @ViewBag.Location.Number</li>
-                    <li>Result: <b>@ViewBag.BombingResult</b></li>
-                    <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
-                    <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
+            </ul>
+        </div>
 
-                </ul>
-            </div>
-
-            <div id="CheatSheet">
-                <h4>Cheat Sheet:</h4>
-                <ol>
-                    @foreach (Boat boat in @Model.Boats)
+        <div id="CheatSheet">
+            <h4>Cheat Sheet:</h4>
+            <ol>
+                @foreach (Boat boat in @Model.Boats)
                 {
                     <li> <b>@boat.Location.Letter@boat.Location.Number</b>: @boat.Status.ToString()</li>
                 }
             </ol>
         </div>
-    </div>
+    </section>
 
 
-
-
-    <div id="GameBoardWrapper">
+    <section id="GameBoardWrapper">
 
         <div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize; justify-content: @gameBoardAlignment">
 
@@ -76,11 +73,13 @@
 
                     <div>
                         <a asp-controller="SeaBattle"
-                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-id="" style="@buttonColour">@letter@number</a>
+                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-Id="" style="@buttonColour">@letter@number</a>
                     </div>
                 }
             }
         </div>
-    </div>
+    </section>
 
-</section>
+</div>
+
+

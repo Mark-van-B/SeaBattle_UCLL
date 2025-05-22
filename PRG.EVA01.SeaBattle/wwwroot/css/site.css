@@ -1,5 +1,6 @@
 :root {
-    --dataBackgroundColour: rgba(0, 225, 175, 0.7);
+    --dataBackgroundColour: rgb(4,35,4);
+    --dataTextColour: rgb(4,238,4);
 }
 html {
   font-size: 14px;
@@ -88,11 +89,15 @@ body {
     font-style: oblique;
     font-size: xx-large;
     border-radius: 20px;
+
 }
 
+#BackToMenu{
+}
 /**/
 /*      Grid layout of ThrowBomb.cshtml */
 /**/
+
 
 #MainGrid {
     display: grid;
@@ -104,16 +109,17 @@ body {
 
 
 #GameStatsWrapper {
-    grid-column: 1/span 6;
-    display: inline-grid;
+    grid-column: 1/span 8;
+    display: grid;
+    grid-template-columns: repeat(30, 1fr);
 }
 #GameStats {
     margin: 10px;
-    display: inline-grid;
     grid-row: 1;
-    grid-column: 1 / span 6;
+    grid-column: 1 / span 17;
     background-color: var(--dataBackgroundColour);
-    color: black;
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 13px rgb(4,238,4);
     padding: 5px;
     border: solid 1px black;
     border-radius: 15px;
@@ -124,10 +130,11 @@ body {
 
 #BombInfo {
     margin: 10px;
-    grid-column: 1/ span 6;
+    grid-column: 1/ span 23;
     grid-row: 2;
     background-color: var(--dataBackgroundColour);
-    color: black;
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 13px rgb(4,238,4);
     padding: 5px;
     border: solid 1px black;
     border-radius: 15px;
@@ -139,10 +146,11 @@ body {
 
 #CheatSheet {
     margin: 10px;
-    grid-column: 1/ span 5;
+    grid-column: 1/ span 17;
     grid-row: 3;
     background-color: var(--dataBackgroundColour);
-    color: black;
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 13px rgb(4,238,4);
     padding: 5px;
     gap: 20px;
     border: solid 1px black;
@@ -167,8 +175,8 @@ body {
     box-sizing: content-box;
     display: inline-grid;
 /*    position: relative;*/
-    max-width: 414px;
-    max-height: 404px;
+    max-width: 473px;
+    max-height: 463px;
     overflow: auto;
     align-self: center;
     justify-content: center;    
@@ -181,7 +189,7 @@ body {
 }
 
     #GameBoard div {
-        margin: 2px;
+        margin: 7px;
         border-radius: 15px;
         padding: 0;
         font-size: x-large;
@@ -191,6 +199,7 @@ body {
         #GameBoard div a {
             display: inline-block;
             background-color: lightblue;
+            opacity: 0.81;
             border: outset 2px black;
             border-radius: 15px;
             padding: 12px 16px;
@@ -247,8 +256,8 @@ body {
 /*      Animated Border CSS         */
 
 #GameBoardWrapper {
-    grid-column: 8/ span 16;
-    grid-row: 1/ span 2;;
+    grid-column: 11/ span 17;
+    grid-row: 1/ span 2;
     box-sizing: content-box;
     position: relative;
     display: inline-flex;
@@ -259,7 +268,7 @@ body {
     background-image: url(../Images/radar-306289_1280.png);
     background-position: center;
     border-radius: 666px;
-    padding: 120px;
+    padding: 125px;
     /*    border-radius: 25px;
     padding: 10px;*/
     overflow: hidden;
@@ -293,14 +302,8 @@ body {
     /* Padding CSS goodness goes here: */
     border-radius: 17px;
     /* conic gradient is like linear, but goes clockwise. First color gets repeated to smoothen the top part */
-    background-image: conic-gradient( from var(--angle), transparent 33%,
-    /*#ff4545,*/
-    rgba(0, 255, 153, 0.5)
-    /* #006aff,
-       #ff0095,
-       #ff4545*/
-    );
-    animation: 4s spin linear infinite;
+    background-image: conic-gradient( from var(--angle), transparent 33%, rgba(0, 255, 153, 0.5));
+    animation: 5s spin linear infinite;
     z-index: -1;
 }
 #GameBoardWrapper::before{
