@@ -9,74 +9,77 @@
     ViewData["Title"] = "Sea Battle";
 
     int boatsRemaining = Model.AmountOfBoats - ViewBag.AmountOfSunkBoats;
+    string gameBoardAlignment = "center";
+    if (Model.BoardSize > 6) gameBoardAlignment = "flex-start";
 }
 
-<p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;" /></p>
+<p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;margin-left: 10px;" /></p>
 
-<hr />
+<div id="MainGrid">
 
-<section id="MainGrid">
+    <section id="GameStatsWrapper">
+        <div id="GameStats">
+            <h3>Sea Battle</h3>
+            <ul>
+                <li>Game ID: @Model.Id</li>
+                <li>Player: <b>@Model.PlayerName</b></li>
+                <li>
+                    Start: @Model.StartedPlayingOn.ToString("HH:mm:ss")
+                    <br />
+                    @Model.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
+                </li>
+            </ul>
+        </div>
 
-    <div id="GameStats">
-        <h3>Sea Battle</h3>
-        <ul>
-            <li>Game ID: @Model.Id</li>
-            <li>Player: <b>@Model.PlayerName</b></li>
-            <li>
-                Start: @Model.StartedPlayingOn.ToString("hh:mm:ss")
-                <br />
-                @Model.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
-            </li>
-        </ul>
-    </div>
+        <div id="BombInfo">
+            <h3>Bomb Info:</h3>
+            <ul>
+                <li>Location: @ViewBag.Location.Letter / @ViewBag.Location.Number</li>
+                <li>Result: <b>@ViewBag.BombingResult</b></li>
+                <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
+                <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
 
-    <div id="BombInfo">
-        <h3>Bomb Info:</h3>
-        <ul>
-            <li>Location: @ViewBag.Location.Letter / @ViewBag.Location.Number</li>
-            <li>Result: <b>@ViewBag.BombingResult</b></li>
-            <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
-            <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
+            </ul>
+        </div>
 
-        </ul>
-    </div>
+        <div id="CheatSheet">
+            <h4>Cheat Sheet:🔍</h4>
+            <ol>
+                @foreach (Boat boat in @Model.Boats)
+                {
+                    <li> <b>@boat.Location.Letter@boat.Location.Number</b>: @boat.Status.ToString()</li>
+                }
+            </ol>
+        </div>
+    </section>
 
-    <div id="CheatSheet">
-        <h4>Cheat Sheet:</h4>
-        <ol>
-            @foreach (Boat boat in @Model.Boats)
+
+    <section id="GameBoardWrapper">
+
+        <div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize; justify-content: @gameBoardAlignment">
+
+            @for (int i = 0; i < Model.BoardSize; i++)
             {
-                <li> <b>@boat.Location.Letter@boat.Location.Number</b>: @boat.Status.ToString()</li>
+                for (int j = 0; j < Model.BoardSize; j++)
+                {
+                    char letter = Convert.ToChar(i + 65);
+                    int number = j + 1;
+                    string buttonColour = "";
+
+                    // if it's a hit:
+                    if (Model.ClickLogger[i, j, 0] && Model.ClickLogger[i, j, 1]) buttonColour = "background-color: lightcoral;";
+                    // if it's a miss:
+                    else if (Model.ClickLogger[i, j, 0] && !Model.ClickLogger[i, j, 1]) buttonColour = "background-color: lightgreen;";
+
+                    <div>
+                        <a asp-controller="SeaBattle"
+                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-Id="@Model.Id" style="@buttonColour">@letter@number</a>
+                    </div>
+                }
             }
-        </ol>
-    </div>
+        </div>
+    </section>
 
-</section>
-
-<hr />
-
-
-<div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize;">
-
-    @for (int i = 0; i < Model.BoardSize; i++)
-    {
-        for (int j = 0; j < Model.BoardSize; j++)
-        {
-            char letter = Convert.ToChar(i + 65);
-            int number = j + 1;
-            string buttonColour = "";
-            
-            // if it's a hit:
-            if (ViewBag.Clicklogger[i, j, 0] && ViewBag.Clicklogger[i, j, 1]) buttonColour = "background-color: lightcoral;";
-            // if it's a miss:
-            else if (ViewBag.Clicklogger[i, j, 0] && !ViewBag.Clicklogger[i, j, 1]) buttonColour = "background-color: lightgreen;"; 
-
-            <div>
-                <a asp-controller="SeaBattle"
-                   asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
-            </div>
-        }
-    }
 </div>
- 
-       
+
+
