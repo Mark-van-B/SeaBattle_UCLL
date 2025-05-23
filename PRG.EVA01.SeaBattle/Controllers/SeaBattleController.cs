@@ -54,7 +54,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> StartNewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.Update(game);
+            //_listOfGames.Update(game);
             await LoadBoats();   
             _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
