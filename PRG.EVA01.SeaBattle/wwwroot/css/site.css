@@ -1,24 +1,29 @@
+:root {
+    --dataBackgroundColour: rgb(4,35,4);
+    --dataTextColour: rgb(4,238,4);
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
 /**/
@@ -31,7 +36,6 @@ body {
     gap: 3px;
     justify-content: left;
     padding: 10px 10px 10px 0px;
-
 }
 
 #SeaBattleButtons {
@@ -44,8 +48,8 @@ body {
     background-color: lightblue;
 }
 
-#SeaBattleIndex label{
-  font-size:larger;
+#SeaBattleIndex label {
+    font-size: larger;
 }
 
 #NewGameForm {
@@ -56,7 +60,8 @@ body {
     border: solid 2px darkblue;
     border-radius: 15px;
 }
-    #NewGameForm div{
+
+    #NewGameForm div {
         margin: 0;
         padding: 0;
         grid-row: 2;
@@ -87,80 +92,114 @@ body {
     border-radius: 20px;
 }
 
+#BackToMenu {
+}
 /**/
 /*      Grid layout of ThrowBomb.cshtml */
 /**/
 
+
 #MainGrid {
     display: grid;
     grid-template-columns: repeat(30, 1fr); /* 30 columns, a nice number to count with! */
+    row-gap: 10em;
+}
+
+/* CSS of the game stats */
+
+
+#GameStatsWrapper {
+    grid-column: 1/span 8;
+    display: grid;
+    grid-template-columns: repeat(30, 1fr);
 }
 
 #GameStats {
-    grid-column: 1 / span 6;
-    background-color: rgb(204, 243, 255);
-    color: black;
-    padding: 5px;
+    margin: 10px;
+    grid-row: 1;
+    grid-column: 1 / span 23;
+    background-color: var(--dataBackgroundColour);
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 3px rgb(4,238,4);
+    padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
 }
-    #GameStats ul{
+
+    #GameStats ul {
         margin: 0px;
     }
 
 #BombInfo {
-    grid-column: 8/ span 6;
-    background-color: rgb(204, 243, 255);
-    color: black;
-    padding: 5px;
+    margin: 10px;
+    grid-column: 1/ span 23;
+    grid-row: 2;
+    background-color: var(--dataBackgroundColour);
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 33px rgb(4,238,4);
+    padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
 }
-    #BombInfo ul{
+
+    #BombInfo ul {
         margin: 0;
     }
 
 
 #CheatSheet {
-    grid-column: 15/ span 4;
-    background-color: rgb(204, 243, 255);
-    color: black;
-    padding: 5px;
+    position: relative;
+    margin: 10px;
+    grid-column: 1/ span 20;
+    grid-row: 3;
+    background-color: var(--dataBackgroundColour);
+    color: var(--dataTextColour);
+    text-shadow: 1px 1px 3px rgb(4,238,4);
+    padding: 15px;
     gap: 20px;
     border: solid 1px black;
     border-radius: 15px;
-    height: 166px;
+    height: 133px;
     /*Source of the below: https://stackoverflow.com/a/21998914 */
-    overflow: hidden;
-    overflow-y: scroll;
     /* ---------------- */
 }
-        #CheatSheet ol {
-            margin-bottom: 0px;
-            padding: 0px 0px 0px 30px;
-        }
+
+    #CheatSheet ol {
+        height: 77px;
+        margin-bottom: 2px;
+        overflow-y: auto;
+        padding: 0px 0px 10px 30px;
+        opacity: 0;
+    }
 
         #CheatSheet ol li {
             padding-left: 5px;
         }
 
+        #CheatSheet ol:hover {
+            opacity: 1;
+            transition: ease 1s;
+        }
+
+
 #GameBoard {
+    box-sizing: content-box;
     display: inline-grid;
-    max-width: 60%;
-    max-height:440px;
-    overflow: hidden;
-    overflow: scroll;
+    max-width: 473px;
+    max-height: 463px;
+    overflow: auto;
     align-self: center;
-    margin: 20px 0px 0px 0px;
-    background-color: rgb(110, 192, 220);
+    justify-content: center;
+    margin: 0px;
+    /*    background-color: rgb(110, 192, 220);*/
     align-items: center;
-    border: solid 3px black;
+    /*    border: solid 3px black;*/
     border-radius: 15px;
-    padding: 4px;
+    padding: 6px;
 }
 
     #GameBoard div {
-        margin: 2px;
+        margin: 7px;
         border-radius: 15px;
         padding: 0;
         font-size: x-large;
@@ -170,6 +209,7 @@ body {
         #GameBoard div a {
             display: inline-block;
             background-color: lightblue;
+            opacity: 0.81;
             border: outset 2px black;
             border-radius: 15px;
             padding: 12px 16px;
@@ -181,6 +221,8 @@ body {
                 cursor: pointer;
                 background-color: orange;
                 cursor: pointer;
+                z-index: 2;
+                opacity: 1;
             }
 
 
@@ -210,7 +252,6 @@ body {
     left: 85%;
     right: 1%;
     bottom: 85%;
-    z-index: 99;
     background: lightblue;
     color: white;
     list-style: none;
@@ -222,13 +263,66 @@ body {
 }
 
 
+/*      Animated Game Board Background          */
+
+#GameBoardWrapper {
+    grid-column: 11/ span 17;
+    grid-row: 1/ span 2;
+    box-sizing: content-box;
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    background-image: url(../Images/radar-306289_1280.png);
+    background-position: center;
+    border-radius: 666px;
+    padding: 125px;
+    overflow: hidden;
+    z-index: 0;
+    justify-content: space-around;
+    translate: 0 -8%;
+}
 
 
+@property --angle { /* Alternative to variable */
+    syntax: '<angle>'; /* This controls the acceptable values: "angle" = number + "deg" */
+    initial-value: 0deg;
+    inherits: false;
+}
 
+#GameBoardWrapper::after, #GameBoardWrapper::before {
+    box-sizing: content-box;
+    content: '';
+    position: absolute;
+    height: calc(100% + 5px);
+    width: calc(100% + 5px);
+    /* The next two lines put the top left corner of the ::after dead-center */
+    top: 50%;
+    left: 50%;
+    /* Move the element to align perfectly with .card */
+    translate: -50% -50%;
+    /* Now to move the ::after to the background*/
+    z-index: -1;
+    /*This paddding controls the thickness of the borrder! */
+    padding: 7px;
+    /* Padding CSS goodness goes here: */
+    border-radius: 17px;
+    /* conic gradient is like linear, but goes clockwise. First color gets repeated to smoothen the top part */
+    background-image: conic-gradient( from var(--angle), transparent 66%, rgba(0, 255, 153, 0.5));
+    animation: 5s spin linear infinite;
+    z-index: -1;
+}
 
+#GameBoardWrapper::before {
+    filter: blur(2rem);
+    opacity: 0.5;
+}
 
+@keyframes spin {
+    from {
+        --angle: 0deg;
+    }
 
-
-
-
-
+    to {
+        --angle: 360deg;
+    }
+}

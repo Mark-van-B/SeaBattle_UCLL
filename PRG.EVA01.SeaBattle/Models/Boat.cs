@@ -29,7 +29,7 @@ namespace PRG.EVA01.SeaBattle.Models
             {
                 // Compare Letters. If they're the same, then compare Numbers instead.
 
-                int result = this.Location.Letter.CompareTo(thatBoat.Location.Letter);
+                int result = ((char)this.Location.Letter[0]).CompareTo((char)thatBoat.Location.Letter[0]);
 
                 if (result == 0) return int.Parse(this.Location.Number).CompareTo(int.Parse(thatBoat.Location.Number));
 
