@@ -10,6 +10,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
 {
     public class SeaBattleController : Controller
     {
+        private static ListOfGames _listOfGames;
         private static Game _game;
         private readonly SeaBattleDbContext _context;
 
@@ -53,7 +54,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> StartNewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-
+            _listOfGames.Update(game);
             await LoadBoats();   
             _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
@@ -76,6 +77,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns>The updated game state to the View.</returns>
         public IActionResult ThrowBomb(string letter, string number, string? id)
         {
+
             Location thisLocation = new Location { Letter = letter, Number = number };
 
             ViewBag.BombingResult = CheckBombingResult(letter, number);

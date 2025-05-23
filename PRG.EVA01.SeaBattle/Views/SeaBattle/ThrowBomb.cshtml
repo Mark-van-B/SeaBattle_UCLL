@@ -43,7 +43,7 @@
         </div>
 
         <div id="CheatSheet">
-            <h4>🔍Cheat Sheet:</h4>
+            <h4>Cheat Sheet:🔍</h4>
             <ol>
                 @foreach (Boat boat in @Model.Boats)
                 {
@@ -73,7 +73,7 @@
 
                     <div>
                         <a asp-controller="SeaBattle"
-                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-Id="" style="@buttonColour">@letter@number</a>
+                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-Id="@Model.Id" style="@buttonColour">@letter@number</a>
                     </div>
                 }
             }
