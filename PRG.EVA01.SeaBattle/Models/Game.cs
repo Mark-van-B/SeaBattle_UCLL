@@ -1,14 +1,20 @@
-﻿using System.Xml.Linq;
+﻿using System.Drawing;
+using System.Xml.Linq;
 
 namespace PRG.EVA01.SeaBattle.Models
 {
     public class Game
     {
+        private static int _nextId = ReadNextId();
+
+        #region Properties
         public int Id { get; set; }
         public List<Boat> Boats { get; set; }
         public string PlayerName { get; set; }
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
+        public bool IsOngoing { get; set; }
+        public bool[,,] ClickLogger { get; set; }
 
         private int _boardSize;
         public int BoardSize
@@ -20,7 +26,6 @@ namespace PRG.EVA01.SeaBattle.Models
                 else _boardSize = value;
             }
         }
-
 
         private int _amountOfBoats;
         public int AmountOfBoats
@@ -44,22 +49,15 @@ namespace PRG.EVA01.SeaBattle.Models
                 else _maximumAttempts = value; 
             }
         }
+        #endregion
 
-        public Game()
-        {
-            //this.Id = new Random().Next(0, 100) * new Random().Next(0, 100);
-            //this.Boats = new();
-            //this.PlayerName = "Player 1";
-            //this.StartedPlayingOn = DateTime.Now;
-            //this.AmountOfBoats = 3;
-            //this.BoardSize = 6;
-            //this.MaximumAttempts = 10;
-            //this.AttemptsRemaining = MaximumAttempts;
-        }
+        #region Constructors
+        public Game(){}
 
         public Game(string playerName, int boardSize, int amountOfStartingBoats, int maximumAttempts)
         {
-            this.Id = new Random().Next(0, 100) * new Random().Next(0, 100);
+            this.Id = ReadNextId();
+            UpdateNextId();
             this.Boats = new();
             this.StartedPlayingOn = DateTime.Now;
             this.PlayerName = playerName;
@@ -67,8 +65,12 @@ namespace PRG.EVA01.SeaBattle.Models
             this.AmountOfBoats = amountOfStartingBoats;
             this.MaximumAttempts = maximumAttempts;
             this.AttemptsRemaining = maximumAttempts;
+            this.IsOngoing = true;
+            this.ClickLogger = new bool[boardSize, boardSize, 2];
         }
+        #endregion
 
+        #region Methods
         /// <summary>
         /// Takes the location, checks list for availability before adding the boat on that spot.
         /// </summary>
@@ -165,5 +167,38 @@ namespace PRG.EVA01.SeaBattle.Models
                 if (b.Location.Equals(boat.Location)) b.Status = BoatStatus.Sunk;
             }
         }
+
+        /// <summary>
+        /// Keeps track of which GameBoard buttons have been clicked, and whether there was a boat there. Also adjusts AttemptsRemaining if (bool[X,Y,0] == false).
+        /// </summary>
+        /// <param name="thisLocation">The location tied to to the pressed button.</param>
+        /// <param name="hitOrMiss"></param>
+        public void UpdateClickLogger_And_RemainingAttempts(Location thisLocation, bool hitOrMiss)
+        {
+            char letterToChar = Convert.ToChar(thisLocation.Letter);
+            int letterToInt = letterToChar - 65;
+            int numberToInt = int.Parse(thisLocation.Number) - 1; // No safety installed because this happens after InputChecker().
+
+            if (!ClickLogger[letterToInt, numberToInt, 0]) AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
+
+            ClickLogger[letterToInt, numberToInt, 0] = true; // "true" because the button got clicked.
+            ClickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.
+        }
+        private static int ReadNextId()
+        {
+            string path = "NextId.txt";
+            if (!File.Exists(path)) File.WriteAllText(path, "1");
+
+            if (int.TryParse(File.ReadAllText(path), out int nextId)) return nextId;
+            else return 1;
+        }
+
+        private static void UpdateNextId()
+        {
+            _nextId++;
+            string lastIdString = _nextId.ToString();
+            File.WriteAllText("NextId.txt",lastIdString);
+        }
+        #endregion
     }
 }

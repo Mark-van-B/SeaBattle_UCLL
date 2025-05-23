@@ -37,7 +37,7 @@ namespace PRG.EVA01.SeaBattle
 
             app.MapControllerRoute(
              name: "default",
-             pattern: "SeaBattle/ThrowBomb/{letter?}/{number?}",
+             pattern: "SeaBattle/ThrowBomb/{letter?}/{number?}/{id?}",
              defaults: new { controller = "SeaBattle", Action = "ThrowBomb" });
 
             app.MapControllerRoute(
