@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Drawing;
 using System.Xml.Linq;
 
 namespace PRG.EVA01.SeaBattle.Models
@@ -14,6 +16,7 @@ namespace PRG.EVA01.SeaBattle.Models
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
         public bool IsOngoing { get; set; }
+        [NotMapped] // This excludes Clicklogger from the database.
         public bool[,,] ClickLogger { get; set; }
 
         private int _boardSize;

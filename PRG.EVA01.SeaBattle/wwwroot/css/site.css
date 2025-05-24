@@ -75,7 +75,7 @@ body {
 
 #StartGame {
     padding: 4px;
-    margin: 0;
+    margin: 5px 0;
     background-color: gold;
     align-self: center;
     font-style: oblique;
@@ -84,7 +84,7 @@ body {
 }
 
 #NewGame {
-    margin: 10px 0px;
+    margin: 5px 0px;
     padding: 4px;
     background-color: lightgreen;
     font-style: oblique;

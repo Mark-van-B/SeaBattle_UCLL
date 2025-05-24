@@ -32,14 +32,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
 
 
         /// <summary>
-        /// The game's main menu.
+        /// The game's main menu, redirects if there are no ongoing games to be found.
         /// </summary>
-        /// <returns>A View with the game as Model.</returns>
         public IActionResult Index()
         {
             if(_listOfGames is null) _listOfGames = new();
-            if (_game is null) ViewBag.NewGame = true;
-            return View(_game);
+
+            if (_game is null) return RedirectToAction("NewGame", _game);
+            else return View(_game);
         }
 
         /// <summary>
@@ -49,8 +49,8 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public IActionResult NewGame()
         {
             // This makes the game setup form reappear in SeaBattle/Index.cshtml. If the StartNewGame() is called upon, only then will a new game start! 
-            ViewBag.NewGame = true;
-            return View("Index", _game);
+            //ViewBag.NewGame = true;
+            return View();
         }
 
         /// <summary>
@@ -59,21 +59,39 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="game"></param>
         /// <returns>The View of the new game itself.</returns>
         [HttpPost]
-        public async Task<IActionResult> StartNewGame(Game game)
+        public async Task<IActionResult> NewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.Update(game);
+            _listOfGames.Update(_game);
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
         }
 
         /// <summary>
-        /// Lets the player continue the existing game.
+        /// Lets the player continue an ongoing game.
         /// </summary>
-        /// <returns>A ThrowBomb() action without parameters.</returns>
+        /// <returns>The form in which to enter the Game ID.</returns>
         public IActionResult ContinueGame()
         {
+            return View();
+        }
+
+        /// <summary>
+        /// Retrieves an ongoing game from the database.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns>The game View page with the chosen ongoing game.</returns>
+        [HttpPost]
+        public async Task<IActionResult> ContinueGame(string id) // "string" for testing purposes
+        {
+            // Code for filtering the input (null, int, exists, isOngoing)
+
+            // Code for fetching the game out of _listOfGames, eventually Database
+
+            _game = new($"Test: game with id = {id}", 6, 3, 10); // Placeholder, checks if the form actually works
+            _listOfGames.Update(_game); 
+            // no pont loading in boats in here!
             return RedirectToAction("ThrowBomb");
         }
 
