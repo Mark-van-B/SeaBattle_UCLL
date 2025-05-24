@@ -185,7 +185,7 @@ body {
 #GameBoard {
     box-sizing: content-box;
     display: inline-grid;
-    max-width: 473px;
+    max-width: 482px;
     max-height: 463px;
     overflow: auto;
     align-self: center;

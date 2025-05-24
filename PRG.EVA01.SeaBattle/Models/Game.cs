@@ -79,7 +79,7 @@ namespace PRG.EVA01.SeaBattle.Models
         public async Task<bool> AddBoatAsync(Location location)
         {
             Boat boat = new Boat() { Location = location, Status = BoatStatus.Active };
-            if (!CheckLocationForBoats(boat.Location))
+            if (!IsThereABoat(boat.Location))
             {
                 Boats.Add(boat);
                 return true;
@@ -93,7 +93,7 @@ namespace PRG.EVA01.SeaBattle.Models
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>Is there a Boat in this Location? y/n</returns>
-        public bool CheckLocationForBoats(Location thisLocation)
+        public bool IsThereABoat(Location thisLocation)
         {
             foreach (Boat b in Boats)
             {
@@ -169,20 +169,39 @@ namespace PRG.EVA01.SeaBattle.Models
         }
 
         /// <summary>
-        /// Keeps track of which GameBoard buttons have been clicked, and whether there was a boat there. Also adjusts AttemptsRemaining if (bool[X,Y,0] == false).
+        /// Update the game state through a placeholder array of booleans.
         /// </summary>
         /// <param name="thisLocation">The location tied to to the pressed button.</param>
         /// <param name="hitOrMiss"></param>
-        public void UpdateClickLogger_And_RemainingAttempts(Location thisLocation, bool hitOrMiss)
+        /// <returns>
+        /// FALSE if the location has been attempted before.
+        /// </returns>
+        public bool IsNewAttempt(Location thisLocation, bool hitOrMiss)
         {
             char letterToChar = Convert.ToChar(thisLocation.Letter);
             int letterToInt = letterToChar - 65;
             int numberToInt = int.Parse(thisLocation.Number) - 1; // No safety installed because this happens after InputChecker().
 
-            if (!ClickLogger[letterToInt, numberToInt, 0]) AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
+            bool hasNotBeenClicked = UpdateRemainingAttempts(letterToInt, numberToInt);
 
-            ClickLogger[letterToInt, numberToInt, 0] = true; // "true" because the button got clicked.
-            ClickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.
+            UpdateClickLogger(letterToInt, numberToInt, hitOrMiss);
+
+            return hasNotBeenClicked;
+        }
+        private void UpdateClickLogger(int letter, int number, bool hitOrMiss)
+        {
+            ClickLogger[letter, number, 0] = true; // "true" because the button got clicked.
+            ClickLogger[letter, number, 1] = hitOrMiss; // variable because it may or may not be a hit.
+        }
+
+        private bool UpdateRemainingAttempts(int letter, int number)
+        {
+            if (!ClickLogger[letter, number, 0])
+            {
+                AttemptsRemaining--;
+                return true;
+            }
+            else return false;
         }
         private static int ReadNextId()
         {
