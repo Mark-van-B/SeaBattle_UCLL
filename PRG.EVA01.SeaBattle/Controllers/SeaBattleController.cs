@@ -63,7 +63,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
             _listOfGames.Update(game);
-            await LoadBoats();   
+            await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
         }
@@ -83,7 +83,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>The updated game state to the View.</returns>
-        public async Task<IActionResult> ThrowBomb(string letter, string number, string? id)
+        public IActionResult ThrowBomb(string letter, string number, string? id)
         {
 
             Location thisLocation = new Location { Letter = letter, Number = number };
@@ -154,7 +154,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// Pulls random coordinates from an API and assigns boats to them.
         /// </summary>
         /// <returns>The promise that there'll be boats assigned to the locations</returns>
-        private async Task LoadBoats()
+        private async Task LoadBoatsAsync()
         {
             HttpClient httpClient = new HttpClient();
             httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
@@ -173,7 +173,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
 
                 // This weeds out any duplicates by getting a new value for it.
-                if (await _game.AddBoatAsync(location) == false)
+                if (_game.AddBoat(location) == false)
                 {
                     do
                     {
@@ -181,7 +181,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                         HttpResponseMessage newResponseMessage = await newResponse;
                         location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
 
-                    } while (await _game.AddBoatAsync(location) == false);
+                    } while (_game.AddBoat(location) == false);
                 }
             }
         }

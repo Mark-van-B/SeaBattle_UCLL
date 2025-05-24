@@ -76,7 +76,7 @@ namespace PRG.EVA01.SeaBattle.Models
         /// </summary>
         /// <param name="location"></param>
         /// <returns>Succesful? True/False</returns>
-        public async Task<bool> AddBoatAsync(Location location)
+        public bool AddBoat(Location location)
         {
             Boat boat = new Boat() { Location = location, Status = BoatStatus.Active };
             if (!IsThereABoat(boat.Location))
