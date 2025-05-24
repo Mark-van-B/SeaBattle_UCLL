@@ -90,8 +90,6 @@ namespace PRG.EVA01.SeaBattle.Models
         /// <summary>
         /// Checks the given Location for any Boats.
         /// </summary>
-        /// <param name="letter"></param>
-        /// <param name="number"></param>
         /// <returns>Is there a Boat in this Location? y/n</returns>
         public bool IsThereABoat(Location thisLocation)
         {
@@ -182,18 +180,29 @@ namespace PRG.EVA01.SeaBattle.Models
             int letterToInt = letterToChar - 65;
             int numberToInt = int.Parse(thisLocation.Number) - 1; // No safety installed because this happens after InputChecker().
 
-            bool hasNotBeenClicked = UpdateRemainingAttempts(letterToInt, numberToInt);
+            bool hasNotBeenClicked = UpdateRemainingAttempts(letterToInt, numberToInt); //needs to happen BEFORE the logger gets updated, hence variable instead of just returning the function's output.
 
-            UpdateClickLogger(letterToInt, numberToInt, hitOrMiss);
-
+            UpdateClickLogger(letterToInt, numberToInt, hitOrMiss); 
             return hasNotBeenClicked;
         }
+
+        /// <summary>
+        /// Update the ClickLogger placeholder.
+        /// </summary>
+        /// <param name="letter"></param>
+        /// <param name="number"></param>
+        /// <param name="hitOrMiss"></param>
         private void UpdateClickLogger(int letter, int number, bool hitOrMiss)
         {
             ClickLogger[letter, number, 0] = true; // "true" because the button got clicked.
             ClickLogger[letter, number, 1] = hitOrMiss; // variable because it may or may not be a hit.
         }
-
+        /// <summary>
+        /// If the given input hasn't been attempted before, then adjust the remaining attempts.
+        /// </summary>
+        /// <param name="letter"></param>
+        /// <param name="number"></param>
+        /// <returns>TRUE if the remaining attempts got updated. </returns>
         private bool UpdateRemainingAttempts(int letter, int number)
         {
             if (!ClickLogger[letter, number, 0])
