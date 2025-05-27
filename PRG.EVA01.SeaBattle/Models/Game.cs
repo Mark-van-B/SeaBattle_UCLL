@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Drawing;
 using System.Xml.Linq;
 
 namespace PRG.EVA01.SeaBattle.Models
@@ -14,6 +16,7 @@ namespace PRG.EVA01.SeaBattle.Models
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
         public bool IsOngoing { get; set; }
+        [NotMapped] // This excludes Clicklogger from the database.
         public bool[,,] ClickLogger { get; set; }
 
         private int _boardSize;
@@ -76,10 +79,10 @@ namespace PRG.EVA01.SeaBattle.Models
         /// </summary>
         /// <param name="location"></param>
         /// <returns>Succesful? True/False</returns>
-        public async Task<bool> AddBoatAsync(Location location)
+        public bool HasAddedBoat(Location location)
         {
             Boat boat = new Boat() { Location = location, Status = BoatStatus.Active };
-            if (!CheckLocationForBoats(boat.Location))
+            if (!IsThereABoat(boat.Location))
             {
                 Boats.Add(boat);
                 return true;
@@ -90,10 +93,8 @@ namespace PRG.EVA01.SeaBattle.Models
         /// <summary>
         /// Checks the given Location for any Boats.
         /// </summary>
-        /// <param name="letter"></param>
-        /// <param name="number"></param>
         /// <returns>Is there a Boat in this Location? y/n</returns>
-        public bool CheckLocationForBoats(Location thisLocation)
+        public bool IsThereABoat(Location thisLocation)
         {
             foreach (Boat b in Boats)
             {
@@ -169,20 +170,50 @@ namespace PRG.EVA01.SeaBattle.Models
         }
 
         /// <summary>
-        /// Keeps track of which GameBoard buttons have been clicked, and whether there was a boat there. Also adjusts AttemptsRemaining if (bool[X,Y,0] == false).
+        /// Update the game state through a placeholder array of booleans.
         /// </summary>
         /// <param name="thisLocation">The location tied to to the pressed button.</param>
         /// <param name="hitOrMiss"></param>
-        public void UpdateClickLogger_And_RemainingAttempts(Location thisLocation, bool hitOrMiss)
+        /// <returns>
+        /// FALSE if the location has been attempted before.
+        /// </returns>
+        public bool IsNewAttempt(Location thisLocation, bool hitOrMiss)
         {
             char letterToChar = Convert.ToChar(thisLocation.Letter);
             int letterToInt = letterToChar - 65;
             int numberToInt = int.Parse(thisLocation.Number) - 1; // No safety installed because this happens after InputChecker().
 
-            if (!ClickLogger[letterToInt, numberToInt, 0]) AttemptsRemaining--; //If this boolean is false, then the attempt was valid!
+            bool hasNotBeenClicked = UpdateRemainingAttempts(letterToInt, numberToInt); //needs to happen BEFORE the logger gets updated, hence variable instead of just returning the function's output.
 
-            ClickLogger[letterToInt, numberToInt, 0] = true; // "true" because the button got clicked.
-            ClickLogger[letterToInt, numberToInt, 1] = hitOrMiss; // variable because it may or may not be a hit.
+            UpdateClickLogger(letterToInt, numberToInt, hitOrMiss); 
+            return hasNotBeenClicked;
+        }
+
+        /// <summary>
+        /// Update the ClickLogger placeholder.
+        /// </summary>
+        /// <param name="letter"></param>
+        /// <param name="number"></param>
+        /// <param name="hitOrMiss"></param>
+        private void UpdateClickLogger(int letter, int number, bool hitOrMiss)
+        {
+            ClickLogger[letter, number, 0] = true; // "true" because the button got clicked.
+            ClickLogger[letter, number, 1] = hitOrMiss; // variable because it may or may not be a hit.
+        }
+        /// <summary>
+        /// If the given input hasn't been attempted before, then adjust the remaining attempts.
+        /// </summary>
+        /// <param name="letter"></param>
+        /// <param name="number"></param>
+        /// <returns>TRUE if the remaining attempts got updated. </returns>
+        private bool UpdateRemainingAttempts(int letter, int number)
+        {
+            if (!ClickLogger[letter, number, 0])
+            {
+                AttemptsRemaining--;
+                return true;
+            }
+            else return false;
         }
         private static int ReadNextId()
         {

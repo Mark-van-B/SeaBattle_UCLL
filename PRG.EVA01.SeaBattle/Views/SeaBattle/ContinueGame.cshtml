@@ -1,0 +1,27 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model PRG.EVA01.SeaBattle.Models.Game
+
+<div id="SeaBattleIndex">
+    <form asp-action="ContinueGame">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-10">
+            <div class="form-group" id="NewGameForm">
+                <h2>Continue Game</h2>
+                <div>
+                    <label for="Id">Enter Game ID:</label>
+
+                    <input asp-for="Id" value="1" class="text-danger" />
+                    <span asp-validation-for="Id" class="text-danger"></span>
+                    <p></p>
+                    
+            <div class="form-group">
+                <input type="submit" value="Continue Game" id="StartGame" />
+            </div>
+        </div>
+    </form>
+</div>

@@ -75,7 +75,7 @@ body {
 
 #StartGame {
     padding: 4px;
-    margin: 0;
+    margin: 5px 0;
     background-color: gold;
     align-self: center;
     font-style: oblique;
@@ -84,7 +84,7 @@ body {
 }
 
 #NewGame {
-    margin: 10px 0px;
+    margin: 5px 0px;
     padding: 4px;
     background-color: lightgreen;
     font-style: oblique;
@@ -120,10 +120,11 @@ body {
     grid-column: 1 / span 23;
     background-color: var(--dataBackgroundColour);
     color: var(--dataTextColour);
-    text-shadow: 1px 1px 3px rgb(4,238,4);
+    text-shadow: 3px 3px 30px rgb(4,238,4);
     padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
+    opacity: 1;
 }
 
     #GameStats ul {
@@ -136,10 +137,11 @@ body {
     grid-row: 2;
     background-color: var(--dataBackgroundColour);
     color: var(--dataTextColour);
-    text-shadow: 1px 1px 33px rgb(4,238,4);
+    text-shadow: 3px 3px 30px rgb(4,238,4);
     padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
+    opacity: 1;
 }
 
     #BombInfo ul {
@@ -154,15 +156,19 @@ body {
     grid-row: 3;
     background-color: var(--dataBackgroundColour);
     color: var(--dataTextColour);
-    text-shadow: 1px 1px 3px rgb(4,238,4);
+    text-shadow: 3px 3px 30px rgb(4,238,4);
     padding: 15px;
     gap: 20px;
     border: solid 1px black;
     border-radius: 15px;
-    height: 133px;
-    /*Source of the below: https://stackoverflow.com/a/21998914 */
-    /* ---------------- */
+    height: 165px;
+    opacity: 1;
 }
+    
+    #CheatSheet p{
+        font-size: x-small;
+        margin-bottom: 5px;
+    }
 
     #CheatSheet ol {
         height: 77px;
@@ -185,7 +191,7 @@ body {
 #GameBoard {
     box-sizing: content-box;
     display: inline-grid;
-    max-width: 473px;
+    max-width: 482px;
     max-height: 463px;
     overflow: auto;
     align-self: center;
@@ -196,6 +202,7 @@ body {
     /*    border: solid 3px black;*/
     border-radius: 15px;
     padding: 6px;
+    opacity: 1;
 }
 
     #GameBoard div {
@@ -266,7 +273,7 @@ body {
 /*      Animated Game Board Background          */
 
 #GameBoardWrapper {
-    grid-column: 11/ span 17;
+    grid-column: 10/ span 18;
     grid-row: 1/ span 2;
     box-sizing: content-box;
     position: relative;
@@ -279,7 +286,8 @@ body {
     overflow: hidden;
     z-index: 0;
     justify-content: space-around;
-    translate: 0 -8%;
+    translate: 0 -7%;
+    opacity: 1;
 }
 
 
