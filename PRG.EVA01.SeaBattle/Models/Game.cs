@@ -59,8 +59,6 @@ namespace PRG.EVA01.SeaBattle.Models
 
         public Game(string playerName, int boardSize, int amountOfStartingBoats, int maximumAttempts)
         {
-            this.Id = ReadNextId();
-            UpdateNextId();
             this.Boats = new();
             this.StartedPlayingOn = DateTime.Now;
             this.PlayerName = playerName;

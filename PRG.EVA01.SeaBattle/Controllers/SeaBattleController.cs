@@ -65,6 +65,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             _listOfGames.Update(_game);
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
+            await SaveGameIntoDbAsync(_game);
             return RedirectToAction("ThrowBomb");
         }
 
@@ -100,11 +101,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>The updated game state to the View.</returns>
-        public IActionResult ThrowBomb(string letter, string number, string? id)
+        public IActionResult ThrowBomb(string letter, string number, int id)
         {
 
             Location thisLocation = new Location { Letter = letter, Number = number };
-            string result = CheckBombingResult(letter, number);
+            string result = CheckBombingResult(letter, number, id);
             ViewBag.BombingResult = result;
             ViewBag.Location = thisLocation;
             ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
@@ -157,14 +158,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>"Invalid attempt", "Miss :(", or "Hit!!!"</returns>
-        private string CheckBombingResult(string letter, string number)
+        private string CheckBombingResult(string letter, string number, int gameId)
         {
             Location thisLocation = new Location { Letter = letter, Number = number };
 
 
             if (letter is null && number is null) return "";
             else if (_game.InputChecker(letter, number) == false) return "Invalid attempt";
-            else return ResultOfAttemptAsync(thisLocation).Result;
+            else return ResultOfAttemptAsync(thisLocation, gameId).Result;
         }
 
         /// <summary>
@@ -209,7 +210,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         /// <param name="location"></param>
         /// <returns>The result of the bombing attempt.</returns>
-        private async Task<string> ResultOfAttemptAsync(Location location)
+        private async Task<string> ResultOfAttemptAsync(Location location, int gameId)
         {
             string result = "";
             bool isThereABoat = _game.IsThereABoat(location);
@@ -220,17 +221,23 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 {
                     result = "Hit!!!";
                     _game.SinkBoat(_game.GetBoatByLocation(location));
-                    await SubmitGameLogAsync(location.Letter, location.Number, result);
+                    await SubmitGameLogAsync(location.Letter, location.Number, result, gameId);
                     return result;
                 }
                 else
                 {
                     result = "Miss :(";
-                    await SubmitGameLogAsync(location.Letter, location.Number, result);
+                    await SubmitGameLogAsync(location.Letter, location.Number, result, gameId);
                     return result;
                 }
             }
             else return "";
+        }
+
+        private async Task SaveGameIntoDbAsync(Game game)
+        {
+            _context.Game.Add(game);
+            await _context.SaveChangesAsync();
         }
 
         /// <summary>
@@ -249,11 +256,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns></returns>
-        private async Task SubmitGameLogAsync(string letter, string number, string result)
+        private async Task SubmitGameLogAsync(string letter, string number, string result, int gameId)
         {
             if (letter is not null && number is not null)
             {
-                GameLog gamelog = new GameLog(_game.Id, _game.PlayerName, letter, number, result);
+                GameLog gamelog = new GameLog(gameId, _game.PlayerName, letter, number, result);
                 _context.GameLog.Add(gamelog);
                 await _context.SaveChangesAsync();
             }
