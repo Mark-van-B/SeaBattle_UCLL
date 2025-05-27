@@ -21,6 +21,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         {
             _listOfGames = new();
             _context = context;
+            //_listOfGames.SetGamesList(_context.Game.ToList());
         }
 
         //
@@ -47,8 +48,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns></returns>
         public IActionResult NewGame()
         {
-            // This makes the game setup form reappear in SeaBattle/Index.cshtml. If the StartNewGame() is called upon, only then will a new game start! 
-            //ViewBag.NewGame = true;
             return View();
         }
 
@@ -61,7 +60,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> NewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.Update(_game);
+            _listOfGames.AddToList(_game);
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
             await SaveGameIntoDbAsync(_game);
@@ -89,7 +88,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             // Code for fetching the game out of _listOfGames, eventually Database
 
             _game = new($"Test: game with id = {id}", 6, 3, 10); // Placeholder, checks if the form actually works
-            _listOfGames.Update(_game); 
+            _listOfGames.AddToList(_game); 
             // no pont loading in boats in here!
             return RedirectToAction("ThrowBomb");
         }

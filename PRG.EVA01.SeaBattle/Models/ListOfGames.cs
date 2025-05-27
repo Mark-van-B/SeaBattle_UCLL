@@ -8,15 +8,14 @@
         public ListOfGames() 
         {
 
-            this.GamesList = FetchGamesList();
+            this.GamesList = new(); 
         }
 
-        private List<Game> FetchGamesList()
+        public void SetGamesList(List<Game> dbList)
         {
-            return new List<Game>();
+            this.GamesList = dbList;
         }
-
-        public void Update(Game game)
+        public void AddToList(Game game)
         {
 
             this.GamesList.Add(game);
