@@ -207,7 +207,7 @@ namespace PRG.EVA01.SeaBattle.Models
         {
             foreach(Location location in this.ClickLogger)
             {
-                if (thislocation == location)
+                if (thislocation.Equals(location))
                 {
                     return false;
                 }
