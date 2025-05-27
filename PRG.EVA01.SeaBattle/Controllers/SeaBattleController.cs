@@ -23,7 +23,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
             _context = context;
         }
 
-        #region Public IActionResults
         //
         // ==================================================================
         // Public IActionResults
@@ -129,9 +128,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
             return View(_game);
         }
-        #endregion
-
-        #region Private Methods
+       
         //
         // ==================================================================
         // Private Methods:
@@ -164,7 +161,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
 
 
             if (letter is null && number is null) return "";
-            else if (_game.InputChecker(letter, number) == false) return "Invalid attempt";
+            else if (!_game.IsValidInput(letter, number)) return "Invalid attempt";
             else return ResultOfAttemptAsync(thisLocation, gameId).Result;
         }
 
@@ -215,7 +212,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             string result = "";
             bool isThereABoat = _game.IsThereABoat(location);
 
-            if (_game.IsNewAttempt(location, isThereABoat))
+            if (_game.IsValidAttempt(location))
             {
                 if (isThereABoat)
                 {
@@ -233,7 +230,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
             }
             else return "";
         }
-
+        /// <summary>
+        /// Saves the game into the database.
+        /// </summary>
         private async Task SaveGameIntoDbAsync(Game game)
         {
             _context.Game.Add(game);
@@ -265,6 +264,5 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 await _context.SaveChangesAsync();
             }
         }
-        #endregion
     }
 }
