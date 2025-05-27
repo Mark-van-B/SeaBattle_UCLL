@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model PRG.EVA01.SeaBattle.Models.Game
+
+<div id="SeaBattleIndex")>
+    <form asp-action="NewGame">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="col-10">
+            <div class="form-group" id="NewGameForm">
+                <h2>Game Settings</h2>
+                <div>
+                    <label for="PlayerName">Player Name:</label>
+
+                    <input asp-for="PlayerName" value="Player 1" class="text-danger" />
+                    @* ' value = "Player 1" ' has been pulled from https://stackoverflow.com/q/3610540. I wanted the default PlayerName in there, 
+                    but without already having to create a new Game.*@
+
+                    <span asp-validation-for="PlayerName" class="text-danger"></span>
+                    <p></p>
+                    <label for="BoardSize">📈Board Size: </label>
+                    <input asp-for="BoardSize" value="6" class="text-danger" />
+                    <span asp-validation-for="BoardSize" class="text-danger"></span>
+                    <p></p>
+                </div>
+                <div>
+                    <label for="AmountOfBoats">🚢Amount of boats:</label>
+                    <input asp-for="AmountOfBoats" value="3" class="text-danger" />
+                    <span asp-validation-for="AmountOfBoats" class="text-danger"></span>
+                    <p></p>
+                    <label for="MaximumAttempts">💣Attempts:</label>
+                    <input asp-for="MaximumAttempts" value="10" class="text-danger" />
+                    <span asp-validation-for="MaximumAttempts" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Start New Game" id="NewGame" />
+            </div>  
+        </div>
+    </form>
+</div>
