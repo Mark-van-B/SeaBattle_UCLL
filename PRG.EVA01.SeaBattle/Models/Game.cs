@@ -79,7 +79,7 @@ namespace PRG.EVA01.SeaBattle.Models
         /// </summary>
         /// <param name="location"></param>
         /// <returns>Succesful? True/False</returns>
-        public bool AddBoat(Location location)
+        public bool HasAddedBoat(Location location)
         {
             Boat boat = new Boat() { Location = location, Status = BoatStatus.Active };
             if (!IsThereABoat(boat.Location))

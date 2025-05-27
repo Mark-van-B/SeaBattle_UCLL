@@ -124,6 +124,7 @@ body {
     padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
+    opacity: 1;
 }
 
     #GameStats ul {
@@ -140,6 +141,7 @@ body {
     padding: 15px;
     border: solid 1px black;
     border-radius: 15px;
+    opacity: 1;
 }
 
     #BombInfo ul {
@@ -160,6 +162,7 @@ body {
     border: solid 1px black;
     border-radius: 15px;
     height: 165px;
+    opacity: 1;
 }
     
     #CheatSheet p{
@@ -199,6 +202,7 @@ body {
     /*    border: solid 3px black;*/
     border-radius: 15px;
     padding: 6px;
+    opacity: 1;
 }
 
     #GameBoard div {
@@ -269,7 +273,7 @@ body {
 /*      Animated Game Board Background          */
 
 #GameBoardWrapper {
-    grid-column: 11/ span 17;
+    grid-column: 10/ span 18;
     grid-row: 1/ span 2;
     box-sizing: content-box;
     position: relative;
@@ -282,7 +286,8 @@ body {
     overflow: hidden;
     z-index: 0;
     justify-content: space-around;
-    translate: 0 -8%;
+    translate: 0 -7%;
+    opacity: 1;
 }
 
 

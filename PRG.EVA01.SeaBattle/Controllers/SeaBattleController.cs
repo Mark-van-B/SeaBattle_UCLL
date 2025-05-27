@@ -64,7 +64,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
             _listOfGames.Update(_game);
             await LoadBoatsAsync();   
-            _game.Boats.Sort(); // Sorted by both Letter and Number. See https://stackoverflow.com/a/14161210
+            _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
             return RedirectToAction("ThrowBomb");
         }
 
@@ -78,10 +78,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
 
         /// <summary>
-        /// Retrieves an ongoing game from the database.
+        /// Retrieves an ongoing game from the database and has the user continue.
         /// </summary>
         /// <param name="id"></param>
-        /// <returns>The game View page with the chosen ongoing game.</returns>
         [HttpPost]
         public async Task<IActionResult> ContinueGame(string id) // "string" for testing purposes
         {
@@ -191,7 +190,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
 
                 // This weeds out any duplicates by getting a new value for it.
-                if (_game.AddBoat(location) == false)
+                if (_game.HasAddedBoat(location) == false)
                 {
                     do
                     {
@@ -199,7 +198,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                         HttpResponseMessage newResponseMessage = await newResponse;
                         location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
 
-                    } while (_game.AddBoat(location) == false);
+                    } while (_game.HasAddedBoat(location) == false);
                 }
             }
         }
@@ -209,7 +208,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// Checks if the location hasn't been attempted before and logs the result if true.
         /// </summary>
         /// <param name="location"></param>
-        /// <returns>The result of the attempt as a Task.</returns>
+        /// <returns>The result of the bombing attempt.</returns>
         private async Task<string> ResultOfAttemptAsync(Location location)
         {
             string result = "";

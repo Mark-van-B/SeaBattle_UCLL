@@ -13,6 +13,11 @@
     if (Model.BoardSize > 6) gameBoardAlignment = "flex-start";
 }
 
+<style type="text/css">
+</style>
+
+
+
 <p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;margin-left: 10px;" /></p>
 
 <div id="MainGrid">
@@ -43,7 +48,7 @@
         </div>
 
         <div id="CheatSheet">
-            <h4>Cheat Sheet:</h4>
+            <h3>Cheat Sheet:</h3>
             <p>Hover below to reveal the list!</p>
             <ol>
                 @foreach (Boat boat in @Model.Boats)
