@@ -22,12 +22,18 @@ public partial class SeaBattleDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.HasDefaultSchema("db_owner");
+        modelBuilder.HasDefaultSchema("Tbl");
 
         OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 
-public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLog { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Boat> Boat { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Location> Location { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Game> Game { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLog { get; set; } = default!;
 }
+
+   
+   

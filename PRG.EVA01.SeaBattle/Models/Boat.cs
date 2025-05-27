@@ -11,7 +11,13 @@ namespace PRG.EVA01.SeaBattle.Models
     }
     public class Boat : IComparable
     {
-        public Location Location { get; set; }
+        public int Id { get; set; }
+
+        public int GameId { get; set; }
+
+        public virtual Game game{ get; set; }
+        public int LocationId { get; set; }
+        public virtual Location Location { get; set; }
         public BoatStatus Status { get; set; }
 
         /// <summary>
