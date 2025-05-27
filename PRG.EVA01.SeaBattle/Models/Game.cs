@@ -11,7 +11,7 @@ namespace PRG.EVA01.SeaBattle.Models
 
         #region Properties
         public int Id { get; set; }
-        public List<Boat> Boats { get; set; }
+        public virtual List<Boat> Boats { get; set; }
         public string PlayerName { get; set; }
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }

@@ -17,11 +17,72 @@ namespace PRG.EVA01.SeaBattle.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("db_owner")
+                .HasDefaultSchema("Tbl")
                 .HasAnnotation("ProductVersion", "9.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.Boat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("Boat", "Tbl");
+                });
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.Game", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AmountOfBoats")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AttemptsRemaining")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BoardSize")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsOngoing")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MaximumAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PlayerName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("StartedPlayingOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Game", "Tbl");
+                });
 
             modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.GameLog", b =>
                 {
@@ -55,7 +116,65 @@ namespace PRG.EVA01.SeaBattle.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("GameLog", "db_owner");
+                    b.HasIndex("GameId");
+
+                    b.ToTable("GameLog", "Tbl");
+                });
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.Location", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Letter")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Location", "Tbl");
+                });
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.Boat", b =>
+                {
+                    b.HasOne("PRG.EVA01.SeaBattle.Models.Game", "game")
+                        .WithMany("Boats")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PRG.EVA01.SeaBattle.Models.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Location");
+
+                    b.Navigation("game");
+                });
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.GameLog", b =>
+                {
+                    b.HasOne("PRG.EVA01.SeaBattle.Models.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("PRG.EVA01.SeaBattle.Models.Game", b =>
+                {
+                    b.Navigation("Boats");
                 });
 #pragma warning restore 612, 618
         }
