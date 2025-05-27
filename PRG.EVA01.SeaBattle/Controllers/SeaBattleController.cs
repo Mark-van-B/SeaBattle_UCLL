@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PRG.EVA01.SeaBattle.Models;
 using System.Diagnostics.Metrics;
@@ -21,6 +22,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         {
             _listOfGames = new();
             _context = context;
+            //_listOfGames.SetGamesList(_context.Game.ToList());
         }
 
         //
@@ -47,8 +49,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns></returns>
         public IActionResult NewGame()
         {
-            // This makes the game setup form reappear in SeaBattle/Index.cshtml. If the StartNewGame() is called upon, only then will a new game start! 
-            //ViewBag.NewGame = true;
             return View();
         }
 
@@ -61,7 +61,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> NewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.Update(_game);
+            _listOfGames.AddToList(_game);
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
             await SaveGameIntoDbAsync(_game);
@@ -89,7 +89,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             // Code for fetching the game out of _listOfGames, eventually Database
 
             _game = new($"Test: game with id = {id}", 6, 3, 10); // Placeholder, checks if the form actually works
-            _listOfGames.Update(_game); 
+            _listOfGames.AddToList(_game); 
             // no pont loading in boats in here!
             return RedirectToAction("ThrowBomb");
         }
@@ -102,7 +102,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns>The updated game state to the View.</returns>
         public IActionResult ThrowBomb(string letter, string number, int id)
         {
-
+            //_game = GetGameById(id);
             Location thisLocation = new Location { Letter = letter, Number = number };
             string result = CheckBombingResult(letter, number, id);
             ViewBag.BombingResult = result;
@@ -165,6 +165,23 @@ namespace PRG.EVA01.SeaBattle.Controllers
             else return ResultOfAttemptAsync(thisLocation, gameId).Result;
         }
 
+        private Game FindGameInListById(List<Game> list, int id)
+        {
+            foreach (var game in list)
+            {
+                if (game.Id == id) return game;
+            }
+            return null;
+        }
+        private Game GetGameById(int id)
+        {
+            //return _context.Game.Find(id);
+
+            return _context.Game.Where(g => g.Id == id).FirstOrDefault();
+
+        }
+
+
         /// <summary>
         /// Pulls random coordinates from an API and assigns boats to them.
         /// </summary>
@@ -175,7 +192,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
             List<Task<HttpResponseMessage>> responses = new();
 
-            // Fills the list with requests.
+            // Fills the list with request-senders.
             for (int i = 0; i < _game.AmountOfBoats; i++)
             {
                 responses.Add(httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}"));

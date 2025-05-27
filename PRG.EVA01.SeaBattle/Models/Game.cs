@@ -8,15 +8,12 @@ namespace PRG.EVA01.SeaBattle.Models
 {
     public class Game
     {
-
-        #region Properties
         public int Id { get; set; }
         public virtual List<Boat> Boats { get; set; }
         public string PlayerName { get; set; }
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
         public bool IsOngoing { get; set; }
-        //[NotMapped] // This excludes Clicklogger from the database.
         public List<Location> ClickLogger { get; set; }
 
         private int _boardSize;
@@ -26,6 +23,7 @@ namespace PRG.EVA01.SeaBattle.Models
             set 
             {
                 if (value < 2) _boardSize = 6;
+                else if (value > 69) _boardSize = 69;
                 else _boardSize = value;
             }
         }
@@ -48,13 +46,11 @@ namespace PRG.EVA01.SeaBattle.Models
             get { return _maximumAttempts; }
             set 
             {
-                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats;
+                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats; 
                 else _maximumAttempts = value; 
             }
         }
-        #endregion
 
-        #region Constructors
         public Game(){}
 
         public Game(string playerName, int boardSize, int amountOfStartingBoats, int maximumAttempts)
@@ -69,9 +65,8 @@ namespace PRG.EVA01.SeaBattle.Models
             this.IsOngoing = true;
             this.ClickLogger = new();
         }
-        #endregion
 
-        #region Methods
+        
         /// <summary>
         /// Takes the location, checks list for availability before adding the boat on that spot.
         /// </summary>
@@ -172,23 +167,23 @@ namespace PRG.EVA01.SeaBattle.Models
         /// <param name="thisLocation">The attempted location.</param>
         public bool IsValidAttempt(Location thisLocation)
         {
-            foreach (Location location in this.ClickLogger)
-            {
+            foreach (Location location in this.ClickLogger){
                 if (thisLocation.Equals(location)) return false;
             }
             
-            UpdateAttemptsOn(thisLocation);
+            UpdateAttempts(thisLocation);
             return true;  
         }
 
         /// <summary>
         /// Updates remaining attempts and adds the location to the list of attempts.
         /// </summary>
-        private void UpdateAttemptsOn(Location thislocation)
+        private void UpdateAttempts(Location thislocation)
         {
             AttemptsRemaining--;
             this.ClickLogger.Add(thislocation);
+
+
         }
-        #endregion
     }
 }
