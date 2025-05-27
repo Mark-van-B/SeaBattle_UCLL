@@ -4,6 +4,7 @@
     {
         public int Id { get; set; }
         public int GameId { get; set; }
+        public virtual Game Game { get; set; }
         public string PlayerName { get; set; }
         public string LocationLetter { get; set; }
         public string LocationNumber { get; set; }
