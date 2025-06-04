@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.ViewModels.Seabattle;
 using System.Diagnostics.Metrics;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
@@ -14,16 +15,13 @@ namespace PRG.EVA01.SeaBattle.Controllers
 {
     public class SeaBattleController : Controller
     {
-
-        private static ListOfGames _listOfGames;
-        private static Game _game;
+    
         private readonly SeaBattleDbContext _context;
 
         public SeaBattleController(SeaBattleDbContext context)
         {
-            _listOfGames = new();
+            
             _context = context;
-            //_listOfGames.SetGamesList(_context.Game.ToList());
         }
 
         //
@@ -36,12 +34,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <summary>
         /// The game's main menu, redirects if there are no ongoing games to be found.
         /// </summary>
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            if(_listOfGames is null) _listOfGames = new();
-
-            if (_game is null) return RedirectToAction("NewGame", _game);
-            else return View(_game);
+            bool thereAreGames = await _context.Games.AnyAsync();
+            if (!thereAreGames) return RedirectToAction("NewGame");
+            else
+            {
+                return View();
+            }
         }
 
         /// <summary>
@@ -59,14 +59,29 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="game"></param>
         /// <returns>The View of the new game itself.</returns>
         [HttpPost]
-        public async Task<IActionResult> NewGame(Game game)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> NewGame([Bind("PlayerName, BoardSize, AmountOfBoats, MaximumAttempts")]NewGameViewModel model)
         {
-            _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.AddToList(_game);
-            await LoadBoatsAsync();   
-            _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
-            await SaveGameIntoDbAsync(_game);
-            return RedirectToAction("ThrowBomb",_game.Id);
+            
+            //_game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var game = new Game(model.PlayerName, model.BoardSize, model.AmountOfBoats, model.MaximumAttempts);
+            await game.LoadBoatsAsync();
+            game.Boats = game.Boats
+                .OrderBy(boat => boat.Location.Letter)
+                .ThenBy(Boat => Boat.Location.Number)
+                .ToList();
+
+            foreach(var Boat in game.Boats)
+            {
+                _context.Entry(Boat).State = EntityState.Added;
+            }
+            await SaveGameIntoDbAsync(game);
+
+            return RedirectToAction("ThrowBomb",new { id = game.Id });
         }
 
         /// <summary>
@@ -83,16 +98,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         /// <param name="id"></param>
         [HttpPost]
-        public async Task<IActionResult> ContinueGame(string id) // "string" for testing purposes
+        public async Task<IActionResult> ContinueGame(int id) 
         {
             // Code for filtering the input (null, int, exists, isOngoing)
 
-            // Code for fetching the game out of _listOfGames, eventually Database
-
-            _game = new($"Test: game with id = {id}", 6, 3, 10); // Placeholder, checks if the form actually works
-            _listOfGames.AddToList(_game); 
-            // no pont loading in boats in here!
-            return RedirectToAction("ThrowBomb");
+            
+            var game = GetGameById(id);
+            
+            return RedirectToAction("ThrowBomb", new {id});
         }
 
         /// <summary>
@@ -100,34 +113,44 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         /// <param name="letter"></param>
         /// <param name="number"></param>
-        /// <returns>The updated game state to the View.</returns>
-        public IActionResult ThrowBomb(string letter, string number, int id)
+        /// <returns>The updated game state to the View.</
+
+        public async Task<IActionResult> ThrowBomb(int id, string letter = null, string number = null)
         {
             //_game = GetGameById(id);
             Location thisLocation = new Location { Letter = letter, Number = number };
-            string result = CheckBombingResult(letter, number, id);
+            Game game = await _context.Games
+                        .Include(g => g.Boats)
+                            .ThenInclude(g => g.Location)
+                        .Include(g => g.ClickLogger)
+                        .FirstOrDefaultAsync(g => g.Id == id);
+
+            string result = CheckBombingResult(game, letter, number);
+            if (game is null) return NotFound();
+
             ViewBag.BombingResult = result;
             ViewBag.Location = thisLocation;
-            ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
-            ViewBag.GridSize = SetGameBoardSize(_game.BoardSize);
+            ViewBag.AmountOfSunkBoats = game.CountSunkBoats();
+            ViewBag.GridSize = SetGameBoardSize(game.BoardSize);
 
-            if (_game.AttemptsRemaining == 0 || _game.CountSunkBoats() == _game.AmountOfBoats)
+            if (game.AttemptsRemaining == 0 || game.CountSunkBoats() == game.AmountOfBoats)
                 {
-                 _game.IsOngoing = false;
-                 return RedirectToAction("Endgame", _game);
+                 game.IsOngoing = false;
+                 return RedirectToAction("Endgame", game);
                 }
-            else return View(_game);
+            else return View(game);
         }
 
         /// <summary>
         /// Calculates the details to be shown on the post-game View.
         /// </summary>
         /// <returns></returns>
-        public IActionResult EndGame()
+        public async Task<IActionResult> EndGame(int id)
         {
-            ViewBag.Score = CalculateScore();
-            ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
-            return View(_game);
+            var game = GetGameById(id);
+            ViewBag.Score = CalculateScore(game);
+            ViewBag.AmountOfSunkBoats = game.CountSunkBoats();
+            return View(game);
         }
        
         //
@@ -141,11 +164,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// Holds and employs the custom scoring formula.
         /// </summary>
         /// <returns>The player score.</returns>
-        private double CalculateScore()
+        private double CalculateScore(Game game)
         {
-            double gridSize = _game.BoardSize;
-            double fleetSize = _game.AmountOfBoats;
-            double maxAttempts = _game.MaximumAttempts;
+            double gridSize = game.BoardSize;
+            double fleetSize = game.AmountOfBoats;
+            double maxAttempts = game.MaximumAttempts;
 
             return Math.Round((gridSize + fleetSize) * 1000 / maxAttempts);
         }
@@ -156,14 +179,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns>"Invalid attempt", "Miss :(", or "Hit!!!"</returns>
-        private string CheckBombingResult(string letter, string number, int gameId)
+        private string CheckBombingResult(Game game, string letter, string number)
         {
             Location thisLocation = new Location { Letter = letter, Number = number };
 
 
             if (letter is null && number is null) return "";
-            else if (!_game.IsValidInput(letter, number)) return "Invalid attempt";
-            else return ResultOfAttemptAsync(thisLocation, gameId).Result;
+            else if (!game.IsValidInput(letter, number)) return "Invalid attempt";
+            else return ResultOfAttemptAsync(thisLocation, game).Result;
         }
 
         private Game FindGameInListById(List<Game> list, int id)
@@ -181,41 +204,41 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
 
 
-        /// <summary>
-        /// Pulls random coordinates from an API and assigns boats to them.
-        /// </summary>
-        /// <returns>The promise that there'll be boats assigned to the locations</returns>
-        private async Task LoadBoatsAsync()
-        {
-            HttpClient httpClient = new HttpClient();
-            httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
-            List<Task<HttpResponseMessage>> responses = new();
+        ///// <summary>
+        ///// Pulls random coordinates from an API and assigns boats to them.
+        ///// </summary>
+        ///// <returns>The promise that there'll be boats assigned to the locations</returns>
+        //private async Task LoadBoatsAsync()
+        //{
+        //    HttpClient httpClient = new HttpClient();
+        //    httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
+        //    List<Task<HttpResponseMessage>> responses = new();
 
-            // Fills the list with request-senders.
-            for (int i = 0; i < _game.AmountOfBoats; i++)
-            {
-                responses.Add(httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}"));
-            }
+        //    // Fills the list with request-senders.
+        //    for (int i = 0; i < _game.AmountOfBoats; i++)
+        //    {
+        //        responses.Add(httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}"));
+        //    }
 
-            // once the list is filled, make the GET-requests all at once before continuing.
-            foreach (Task<HttpResponseMessage> response in responses)
-            {
-                HttpResponseMessage responseMessage = await response;
-                Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
+        //    // once the list is filled, make the GET-requests all at once before continuing.
+        //    foreach (Task<HttpResponseMessage> response in responses)
+        //    {
+        //        HttpResponseMessage responseMessage = await response;
+        //        Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
 
-                // This weeds out any duplicates by getting a new value for it.
-                if (_game.HasAddedBoat(location) == false)
-                {
-                    do
-                    {
-                        Task<HttpResponseMessage> newResponse = httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}");
-                        HttpResponseMessage newResponseMessage = await newResponse;
-                        location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
+        //        // This weeds out any duplicates by getting a new value for it.
+        //        if (_game.HasAddedBoat(location) == false)
+        //        {
+        //            do
+        //            {
+        //                Task<HttpResponseMessage> newResponse = httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}");
+        //                HttpResponseMessage newResponseMessage = await newResponse;
+        //                location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
 
-                    } while (_game.HasAddedBoat(location) == false);
-                }
-            }
-        }
+        //            } while (_game.HasAddedBoat(location) == false);
+        //        }
+        //    }
+        //}
 
 
         /// <summary>
@@ -223,24 +246,24 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         /// <param name="location"></param>
         /// <returns>The result of the bombing attempt.</returns>
-        private async Task<string> ResultOfAttemptAsync(Location location, int gameId)
+        private async Task<string> ResultOfAttemptAsync(Location location, Game game)
         {
             string result = "";
-            bool isThereABoat = _game.IsThereABoat(location);
+            bool isThereABoat = game.IsThereABoat(location);
 
-            if (_game.IsValidAttempt(location))
+            if (game.IsValidAttempt(location))
             {
                 if (isThereABoat)
                 {
                     result = "Hit!!!";
-                    _game.SinkBoat(_game.GetBoatByLocation(location));
-                    await SubmitGameLogAsync(location.Letter, location.Number, result, gameId);
+                    game.SinkBoat(game.GetBoatByLocation(location));
+                    await SubmitGameLogAsync(location.Letter, location.Number, result, game);
                     return result;
                 }
                 else
                 {
                     result = "Miss :(";
-                    await SubmitGameLogAsync(location.Letter, location.Number, result, gameId);
+                    await SubmitGameLogAsync(location.Letter, location.Number, result, game);
                     return result;
                 }
             }
@@ -251,6 +274,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         private async Task SaveGameIntoDbAsync(Game game)
         {
+            foreach (var boat in game.Boats)
+            {
+                var existingLocation = await _context.Locations
+                    .FirstOrDefaultAsync(l => l.Letter == boat.Location.Letter && l.Number == boat.Location.Number);
+
+                if (existingLocation != null) boat.Location = existingLocation;
+                else _context.Locations.Add(boat.Location);
+            }
             _context.Games.Add(game);
             await _context.SaveChangesAsync();
         }
@@ -271,11 +302,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <param name="letter"></param>
         /// <param name="number"></param>
         /// <returns></returns>
-        private async Task SubmitGameLogAsync(string letter, string number, string result, int gameId)
+        private async Task SubmitGameLogAsync(string letter, string number, string result, Game game)
         {
             if (letter is not null && number is not null)
             {
-                GameLog gamelog = new GameLog(gameId, _game.PlayerName, letter, number, result);
+                GameLog gamelog = new GameLog(game.Id, game.PlayerName, letter, number, result);
                 _context.GameLogs.Add(gamelog);
                 await _context.SaveChangesAsync();
             }

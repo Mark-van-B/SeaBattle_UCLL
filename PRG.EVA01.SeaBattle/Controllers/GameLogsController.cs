@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.ViewModels.GameLogs;
 
 namespace PRG.EVA01.SeaBattle.Controllers
 {
@@ -21,7 +22,20 @@ namespace PRG.EVA01.SeaBattle.Controllers
         // GET: GameLogs
         public async Task<IActionResult> Index()
         {
-            return View(await _context.GameLogs.ToListAsync());
+            //return View(await _context.GameLogs.ToListAsync());
+            var gameLogs = await _context.GameLogs.Select(log => new IndexViewModel
+            {
+                Id = log.Id,
+                GameId = log.GameId,
+                Game = log.Game,
+                PlayerName = log.PlayerName,
+                LocationLetter = log.LocationLetter,
+                LocationNumber = log.LocationNumber,
+                Result = log.Result,
+                CreatedOn = log.CreatedOn
+            }).ToListAsync();
+
+            return View(gameLogs);
         }
 
         // GET: GameLogs/Details/5
