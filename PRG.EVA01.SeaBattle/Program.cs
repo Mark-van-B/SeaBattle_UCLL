@@ -19,12 +19,11 @@ namespace PRG.EVA01.SeaBattle
                 builder.Configuration.GetConnectionString("DefaultConnection");
                 builder.Services.AddDbContext<SeaBattleDbContext>(options =>
                 options.UseSqlServer(connectionstring))
-                .AddScoped<IBoatService, BoatService>()
+                .AddScoped<IBoatsService, BoatsService>()
                 .AddScoped<IGameService, GameService>()
                 .AddScoped<ISeaBattleService, SeaBattleService>()
                 .AddScoped<IGameLogService, GameLogService>()
-                .AddScoped<ILocationService,LocationService>()
-                .AddScoped<IGameLogService,GameLogService>();
+                .AddScoped<ILocationService, LocationService>();
 
             var app = builder.Build();
 
