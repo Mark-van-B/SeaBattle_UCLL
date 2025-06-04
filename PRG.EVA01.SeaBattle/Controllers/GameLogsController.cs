@@ -6,36 +6,25 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.Services;
+using PRG.EVA01.SeaBattle.Services.Interfaces;
 using PRG.EVA01.SeaBattle.ViewModels.GameLogs;
 
 namespace PRG.EVA01.SeaBattle.Controllers
 {
     public class GameLogsController : Controller
     {
-        private readonly SeaBattleDbContext _context;
+        private readonly IGameLogService _gameLogsService;
 
-        public GameLogsController(SeaBattleDbContext context)
+        public GameLogsController(IGameLogService gameLogsService)
         {
-            _context = context;
+            _gameLogsService = gameLogsService;
         }
 
         // GET: GameLogs
         public async Task<IActionResult> Index()
         {
-            //return View(await _context.GameLogs.ToListAsync());
-            var gameLogs = await _context.GameLogs.Select(log => new IndexViewModel
-            {
-                Id = log.Id,
-                GameId = log.GameId,
-                Game = log.Game,
-                PlayerName = log.PlayerName,
-                LocationLetter = log.LocationLetter,
-                LocationNumber = log.LocationNumber,
-                Result = log.Result,
-                CreatedOn = log.CreatedOn
-            }).ToListAsync();
-
-            return View(gameLogs);
+            return View(_gameLogsService.GetLogs());
         }
 
         // GET: GameLogs/Details/5
@@ -46,8 +35,8 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 return NotFound();
             }
 
-            var gameLog = await _context.GameLogs
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var gameLog = await _gameLogsService.GetLog(id);
+
             if (gameLog == null)
             {
                 return NotFound();
@@ -64,8 +53,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 return NotFound();
             }
 
-            var gameLog = await _context.GameLogs
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var gameLog = await _gameLogsService.GetLog(id);
             if (gameLog == null)
             {
                 return NotFound();
@@ -79,19 +67,14 @@ namespace PRG.EVA01.SeaBattle.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var gameLog = await _context.GameLogs.FindAsync(id);
+            var gameLog = await _gameLogsService.GetLog(id);
             if (gameLog != null)
             {
-                _context.GameLogs.Remove(gameLog);
+                _gameLogsService.RemoveLog(gameLog);
             }
 
-            await _context.SaveChangesAsync();
+            await _gameLogsService.Save();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool GameLogExists(int id)
-        {
-            return _context.GameLogs.Any(e => e.Id == id);
         }
     }
 }
