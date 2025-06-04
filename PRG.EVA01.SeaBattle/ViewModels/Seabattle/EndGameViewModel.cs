@@ -2,5 +2,9 @@
 {
     public class EndGameViewModel
     {
+        public string PlayerName { get; set; }
+        public int AmountOfBoats { get; set; }
+        public int AmountOfSunkBoats { get; set; }
+        public double Score { get; set; }
     }
 }

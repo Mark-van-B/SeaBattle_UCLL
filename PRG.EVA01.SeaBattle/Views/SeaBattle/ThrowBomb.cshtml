@@ -1,22 +1,19 @@
 ﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
-    Edge's Copilot suggestion:
-    <p>Welcome @((isUserLoggedIn ? "back!" : "to our site!"))</p>
-
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=
 *@
+
+@model PRG.EVA01.SeaBattle.ViewModels.Seabattle.ThrowBombViewModel
+
 @{
     ViewData["Title"] = "Sea Battle";
 
-    int boatsRemaining = Model.AmountOfBoats - ViewBag.AmountOfSunkBoats;
+    int boatsRemaining = Model.Game.AmountOfBoats - Model.AmountOfSunkBoats;
     string gameBoardAlignment = "center";
-    if (Model.BoardSize > 6) gameBoardAlignment = "flex-start";
+    if (Model.Game.BoardSize > 6) gameBoardAlignment = "flex-start";
 }
 
 <style type="text/css">
 </style>
-
-
 
 <p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;margin-left: 10px;" /></p>
 
@@ -26,12 +23,12 @@
         <div id="GameStats">
             <h3>Sea Battle</h3>
             <ul>
-                <li>Game ID: @Model.Id</li>
-                <li>Player: <b>@Model.PlayerName</b></li>
+                <li>Game ID: @Model.Game.Id</li>
+                <li>Player: <b>@Model.Game.PlayerName</b></li>
                 <li>
-                    Start: @Model.StartedPlayingOn.ToString("HH:mm:ss")
+                    Start: @Model.Game.StartedPlayingOn.ToString("HH:mm:ss")
                     <br />
-                    @Model.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
+                    @Model.Game.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
                 </li>
             </ul>
         </div>
@@ -39,10 +36,10 @@
         <div id="BombInfo">
             <h3>Bomb Info:</h3>
             <ul>
-                <li>Location: @ViewBag.Location.Letter / @ViewBag.Location.Number</li>
-                <li>Result: <b>@ViewBag.BombingResult</b></li>
-                <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
-                <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
+                <li>Location: @Model.Location.Letter / @Model.Location.Number</li>
+                <li>Result: <b>@Model.BombingResult</b></li>
+                <li>Attempts remaining: @Model.Game.AttemptsRemaining / @Model.Game.MaximumAttempts </li>
+                <li>Boats remaining: @boatsRemaining / @Model.Game.AmountOfBoats</li>
             </ul>
         </div>
 
@@ -50,7 +47,7 @@
             <h3>Cheat Sheet:</h3>
             <p>Hover below to reveal the list!</p>
             <ol>
-                @foreach (Boat boat in @Model.Boats)
+                @foreach (Boat boat in @Model.Game.Boats)
                 {
                     <li> <b>@boat.Location.Letter@boat.Location.Number</b>: @boat.Status.ToString()</li>
                 }
@@ -61,23 +58,23 @@
 
     <section id="GameBoardWrapper">
 
-        <div id="GameBoard" style=" grid-template-columns: @ViewBag.GridSize; justify-content: @gameBoardAlignment">
+        <div id="GameBoard" style=" grid-template-columns: @Model.BoardSize; justify-content: @gameBoardAlignment">
 
-            @for (int i = 0; i < Model.BoardSize; i++)
+            @for (int i = 0; i < Model.Game.BoardSize; i++)
             {
-                for (int j = 0; j < Model.BoardSize; j++)
+                for (int j = 0; j < Model.Game.BoardSize; j++)
                 {
                     char letter = Convert.ToChar(i + 65);
                     int number = j + 1;
                     string buttonColour = "";
 
 
-                    foreach (Location location in Model.ClickLogger)
+                    foreach (Location location in Model.Game.ClickLogger)
                     {
                         if(location.Letter==letter.ToString()&&location.Number==number.ToString())
                         {
                             buttonColour = "background-color: lightgreen;";
-                            foreach (Boat boat in Model.Boats)
+                            foreach (Boat boat in Model.Game.Boats)
                             {
                                 if(boat.Location.Letter == location.Letter && boat.Location.Number == location.Number)
                                 {
@@ -95,7 +92,7 @@
 
                     <div>
                         <a asp-controller="SeaBattle"
-                           asp-action="ThrowBomb" asp-route-Id="@Model.Id" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
+                           asp-action="ThrowBomb" asp-route-Id="@Model.Game.Id" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
                     </div>
                 }
             }
