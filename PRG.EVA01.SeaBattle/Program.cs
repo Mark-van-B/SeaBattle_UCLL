@@ -20,10 +20,9 @@ namespace PRG.EVA01.SeaBattle
                 builder.Services.AddDbContext<SeaBattleDbContext>(options =>
                 options.UseSqlServer(connectionstring))
                 .AddScoped<IBoatsService, BoatsService>()
-                .AddScoped<IGameService, GameService>()
+                .AddTransient<IGameService, GameService>()
                 .AddScoped<ISeaBattleService, SeaBattleService>()
-                .AddScoped<IGameLogService, GameLogService>()
-                .AddScoped<ILocationService, LocationService>();
+                .AddScoped<IGameLogService, GameLogService>();
 
             var app = builder.Build();
 
