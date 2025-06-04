@@ -5,11 +5,11 @@ using Location = PRG.EVA01.SeaBattle.Models.Location;
 
 namespace PRG.EVA01.SeaBattle.Services
 {
-    public class LocationsService : ILocationsService
+    public class LocationService : ILocationService
     {
         private readonly SeaBattleDbContext _context;
 
-        public LocationsService(SeaBattleDbContext context)
+        public LocationService(SeaBattleDbContext context)
         {
             _context = context;
         }

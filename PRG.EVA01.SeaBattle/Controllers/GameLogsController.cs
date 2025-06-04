@@ -14,9 +14,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
 {
     public class GameLogsController : Controller
     {
-        private readonly IGameLogsService _gameLogsService;
+        private readonly IGameLogService _gameLogsService;
 
-        public GameLogsController(IGameLogsService gameLogsService)
+        public GameLogsController(IGameLogService gameLogsService)
         {
             _gameLogsService = gameLogsService;
         }
