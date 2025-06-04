@@ -43,7 +43,6 @@
                 <li>Result: <b>@ViewBag.BombingResult</b></li>
                 <li>Attempts remaining: @Model.AttemptsRemaining / @Model.MaximumAttempts </li>
                 <li>Boats remaining: @boatsRemaining / @Model.AmountOfBoats</li>
-
             </ul>
         </div>
 
@@ -96,7 +95,7 @@
 
                     <div>
                         <a asp-controller="SeaBattle"
-                           asp-action="ThrowBomb" asp-route-Letter="@letter" asp-route-Number="@number" asp-route-Id="@Model.Id" style="@buttonColour">@letter@number</a>
+                           asp-action="ThrowBomb" asp-route-Id="@Model.Id" asp-route-Letter="@letter" asp-route-Number="@number" style="@buttonColour">@letter@number</a>
                     </div>
                 }
             }
