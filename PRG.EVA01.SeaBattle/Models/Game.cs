@@ -66,7 +66,21 @@ namespace PRG.EVA01.SeaBattle.Models
             this.ClickLogger = new();
         }
 
-        
+        /// <summary>
+        /// Goes through the list to count how many boats have sunk so far.
+        /// </summary>
+        /// <returns>The amount of sunk boats.</returns>
+        public int CountSunkBoats()
+        {
+            int amount = 0;
+            foreach (Boat b in Boats)
+            {
+                if (b.Status == BoatStatus.Sunk) amount++;
+            }
+            return amount;
+        }
+
+
         /// <summary>
         /// Takes the location, checks list for availability before adding the boat on that spot.
         /// </summary>
@@ -98,20 +112,6 @@ namespace PRG.EVA01.SeaBattle.Models
         }
 
         /// <summary>
-        /// Goes through the list to count how many boats have sunk so far.
-        /// </summary>
-        /// <returns>The amount of sunk boats.</returns>
-        public int CountSunkBoats()
-        {
-            int amount = 0;
-            foreach(Boat b in Boats)
-            {
-                if (b.Status == BoatStatus.Sunk) amount++;
-            }
-            return amount;
-        }
-
-        /// <summary>
         /// Looks for Boats whose Location matches the given Location.
         /// </summary>
         /// <param name="thisLocation">the location to compare to.</param>
@@ -124,6 +124,21 @@ namespace PRG.EVA01.SeaBattle.Models
                     return b;
             }
             return null;
+        }
+
+        /// <summary>
+        /// Checks if the input location has not been attempted before, and updates the game state if true.
+        /// </summary>
+        /// <param name="thisLocation">The attempted location.</param>
+        public bool IsValidAttempt(Location thisLocation)
+        {
+            foreach (Location location in this.ClickLogger)
+            {
+                if (thisLocation.Equals(location)) return false;
+            }
+
+            UpdateAttempts(thisLocation);
+            return true;
         }
 
         /// <summary>
@@ -195,20 +210,6 @@ namespace PRG.EVA01.SeaBattle.Models
             {
                 if (b.Location.Equals(boat.Location)) b.Status = BoatStatus.Sunk;
             }
-        }
-
-        /// <summary>
-        /// Checks if the input location has not been attempted before, and updates the game state if true.
-        /// </summary>
-        /// <param name="thisLocation">The attempted location.</param>
-        public bool IsValidAttempt(Location thisLocation)
-        {
-            foreach (Location location in this.ClickLogger){
-                if (thisLocation.Equals(location)) return false;
-            }
-            
-            UpdateAttempts(thisLocation);
-            return true;  
         }
 
         /// <summary>
