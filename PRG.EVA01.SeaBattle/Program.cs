@@ -24,7 +24,7 @@ namespace PRG.EVA01.SeaBattle
                 .AddScoped<ISeaBattleService, SeaBattleService>()
                 .AddScoped<IGameLogService, GameLogService>()
                 .AddTransient<ILocationsService,LocationsService>()
-                .AddTransient<IGameLogsService,GameLogsService>();;
+                .AddTransient<IGameLogsService,GameLogsService>();
 
             var app = builder.Build();
 
