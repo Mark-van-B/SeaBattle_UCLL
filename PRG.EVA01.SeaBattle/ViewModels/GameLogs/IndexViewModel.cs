@@ -13,7 +13,7 @@ namespace PRG.EVA01.SeaBattle.ViewModels.GameLogs
         public string PlayerName { get; set; }
         [Display(Name = "Location Letter")]
         public string LocationLetter { get; set; }
-        [Display(Name = "Location NUmber")]
+        [Display(Name = "Location Number")]
         public string LocationNumber { get; set; }
         public string Result { get; set; }
         public DateTime CreatedOn { get; set; }

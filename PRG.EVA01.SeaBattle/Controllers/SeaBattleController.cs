@@ -100,10 +100,17 @@ namespace PRG.EVA01.SeaBattle.Controllers
         [HttpPost]
         public async Task<IActionResult> ContinueGame(int id) 
         {
-            // Code for filtering the input (null, int, exists, isOngoing)
-
-            
             var game = GetGameById(id);
+            if(game is null) 
+            { 
+                ModelState.AddModelError("id", $"No game found with ID {id}");
+                return View();
+            }
+            if (!game.IsOngoing)
+            {
+                ModelState.AddModelError("id", $"Game with ID {id} has already ended.");
+                return View();
+            }
             
             return RedirectToAction("ThrowBomb", new {id});
         }
@@ -145,7 +152,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// Calculates the details to be shown on the post-game View.
         /// </summary>
         /// <returns></returns>
-        public async Task<IActionResult> EndGame(int id)
+        public IActionResult EndGame(int id)
         {
             var game = GetGameById(id);
             ViewBag.Score = CalculateScore(game);
@@ -199,7 +206,10 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
         private Game GetGameById(int id)
         {
-            return _context.Games.Where(g => g.Id == id).FirstOrDefault();
+            return _context.Games
+                .Include(g => g.Boats)
+                .Include(g => g.ClickLogger)
+                .FirstOrDefault(g=> g.Id == id);
 
         }
 
