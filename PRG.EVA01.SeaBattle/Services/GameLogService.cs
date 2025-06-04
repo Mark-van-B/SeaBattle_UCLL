@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PRG.EVA01.SeaBattle.Models;
 using PRG.EVA01.SeaBattle.Services.Interfaces;
+using PRG.EVA01.SeaBattle.ViewModels.GameLogs;
 
 namespace PRG.EVA01.SeaBattle.Services
 {
@@ -12,9 +13,21 @@ namespace PRG.EVA01.SeaBattle.Services
         {
             _context = context;
         }
-        public IEnumerable<GameLog> GetLogs()
+        public IEnumerable<IndexViewModel> GetLogs()
         {
-            return _context.GameLogs;
+            return _context.GameLogs
+                .Select(log => new IndexViewModel
+                {
+                    Id= log.Id,
+                    GameId = log.GameId,
+                    Game = log.Game,
+                    PlayerName = log.PlayerName,
+                    LocationLetter = log.LocationLetter,
+                    LocationNumber = log.LocationNumber,
+                    Result = log.Result,
+                    CreatedOn = log.CreatedOn    
+                }).ToList();
+
         }
         public async Task<GameLog> GetLog(int? Id)
         {
