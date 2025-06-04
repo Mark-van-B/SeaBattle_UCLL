@@ -1,19 +1,8 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=
-*@
-
-@model PRG.EVA01.SeaBattle.ViewModels.Seabattle.ThrowBombViewModel
+﻿@model PRG.EVA01.SeaBattle.ViewModels.Seabattle.ThrowBombViewModel
 
 @{
     ViewData["Title"] = "Sea Battle";
-
-    int boatsRemaining = Model.Game.AmountOfBoats - Model.AmountOfSunkBoats;
-    string gameBoardAlignment = "center";
-    if (Model.Game.BoardSize > 6) gameBoardAlignment = "flex-start";
 }
-
-<style type="text/css">
-</style>
 
 <p><input type="button" value="Back to Menu" onclick="location.href='@Url.Action("Index", "SeaBattle" )'" style="background: gold;margin-left: 10px;" /></p>
 
@@ -26,9 +15,7 @@
                 <li>Game ID: @Model.Game.Id</li>
                 <li>Player: <b>@Model.Game.PlayerName</b></li>
                 <li>
-                    Start: @Model.Game.StartedPlayingOn.ToString("HH:mm:ss")
-                    <br />
-                    @Model.Game.StartedPlayingOn.ToString("  (ddd dd/MM/yyyy)")
+                    Start: @Model.StartTime <br /> @Model.StartDate
                 </li>
             </ul>
         </div>
@@ -39,7 +26,7 @@
                 <li>Location: @Model.Location.Letter / @Model.Location.Number</li>
                 <li>Result: <b>@Model.BombingResult</b></li>
                 <li>Attempts remaining: @Model.Game.AttemptsRemaining / @Model.Game.MaximumAttempts </li>
-                <li>Boats remaining: @boatsRemaining / @Model.Game.AmountOfBoats</li>
+                <li>Boats remaining: @Model.BoatsRemaining / @Model.Game.AmountOfBoats</li>
             </ul>
         </div>
 
@@ -58,37 +45,15 @@
 
     <section id="GameBoardWrapper">
 
-        <div id="GameBoard" style=" grid-template-columns: @Model.BoardSize; justify-content: @gameBoardAlignment">
+        <div id="GameBoard" style=" grid-template-columns: @Model.BoardSize; justify-content: @Model.GameBoardAlignment">
 
             @for (int i = 0; i < Model.Game.BoardSize; i++)
             {
                 for (int j = 0; j < Model.Game.BoardSize; j++)
                 {
                     char letter = Convert.ToChar(i + 65);
-                    int number = j + 1;
-                    string buttonColour = "";
-
-
-                    foreach (Location location in Model.Game.ClickLogger)
-                    {
-                        if(location.Letter==letter.ToString()&&location.Number==number.ToString())
-                        {
-                            buttonColour = "background-color: lightgreen;";
-                            foreach (Boat boat in Model.Game.Boats)
-                            {
-                                if(boat.Location.Letter == location.Letter && boat.Location.Number == location.Number)
-                                {
-                                    buttonColour = "background-color: rgba(240, 128, 128,1);";
-                                }
-                            }
-                        }
-                        
-                    }
-
-                    // // if it's a hit:
-                    // if (Model.ClickLogger[i, j, 0] && Model.ClickLogger[i, j, 1]) buttonColour = "background-color: rgba(240, 128, 128,1);";
-                    // // if it's a miss:
-                    // else if (Model.ClickLogger[i, j, 0] && !Model.ClickLogger[i, j, 1]) buttonColour = "background-color: lightgreen;";
+                    int number = j + 1; 
+                    string buttonColour = Model.GetButtonColour(letter,number);
 
                     <div>
                         <a asp-controller="SeaBattle"
@@ -98,7 +63,6 @@
             }
         </div>
     </section>
-
 </div>
 
 
