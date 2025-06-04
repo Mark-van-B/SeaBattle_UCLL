@@ -19,7 +19,8 @@ namespace PRG.EVA01.SeaBattle
                 builder.Configuration.GetConnectionString("DefaultConnection");
                 builder.Services.AddDbContext<SeaBattleDbContext>(options =>
                 options.UseSqlServer(connectionstring))
-                .AddScoped<IGameService, GameService>() // scoped = 1 instance per request
+                .AddScoped<IBoatsService, BoatsService>()
+                .AddTransient<IGameService, GameService>()
                 .AddScoped<ISeaBattleService, SeaBattleService>()
                 .AddScoped<IGameLogService, GameLogService>();
 
