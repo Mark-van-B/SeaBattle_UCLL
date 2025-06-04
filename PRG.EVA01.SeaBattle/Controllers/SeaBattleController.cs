@@ -6,6 +6,7 @@ using PRG.EVA01.SeaBattle.Models;
 using System.Diagnostics.Metrics;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography.Xml;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -65,7 +66,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
             await SaveGameIntoDbAsync(_game);
-            return RedirectToAction("ThrowBomb");
+            return RedirectToAction("ThrowBomb",_game.Id);
         }
 
         /// <summary>
@@ -175,9 +176,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         }
         private Game GetGameById(int id)
         {
-            //return _context.Game.Find(id);
-
-            return _context.Game.Where(g => g.Id == id).FirstOrDefault();
+            return _context.Games.Where(g => g.Id == id).FirstOrDefault();
 
         }
 
@@ -252,7 +251,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         private async Task SaveGameIntoDbAsync(Game game)
         {
-            _context.Game.Add(game);
+            _context.Games.Add(game);
             await _context.SaveChangesAsync();
         }
 
@@ -277,7 +276,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             if (letter is not null && number is not null)
             {
                 GameLog gamelog = new GameLog(gameId, _game.PlayerName, letter, number, result);
-                _context.GameLog.Add(gamelog);
+                _context.GameLogs.Add(gamelog);
                 await _context.SaveChangesAsync();
             }
         }
