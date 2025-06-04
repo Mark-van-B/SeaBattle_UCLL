@@ -29,10 +29,10 @@ public partial class SeaBattleDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 
-    public DbSet<PRG.EVA01.SeaBattle.Models.Boat> Boat { get; set; } = default!;
-    public DbSet<PRG.EVA01.SeaBattle.Models.Location> Location { get; set; } = default!;
-    public DbSet<PRG.EVA01.SeaBattle.Models.Game> Game { get; set; } = default!;
-    public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLog { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Boat> Boats { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Location> Locations { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.Game> Games { get; set; } = default!;
+    public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLogs { get; set; } = default!;
 }
 
    

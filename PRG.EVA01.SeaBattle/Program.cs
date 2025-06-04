@@ -1,6 +1,8 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.Services;
+using PRG.EVA01.SeaBattle.Services.Interfaces;
 
 namespace PRG.EVA01.SeaBattle
 {
@@ -16,7 +18,8 @@ namespace PRG.EVA01.SeaBattle
             var connectionstring =
                 builder.Configuration.GetConnectionString("DefaultConnection");
                 builder.Services.AddDbContext<SeaBattleDbContext>(options =>
-                options.UseSqlServer(connectionstring));
+                options.UseSqlServer(connectionstring))
+                .AddTransient<IGameService, GameService>();
 
             var app = builder.Build();
 

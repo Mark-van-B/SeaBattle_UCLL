@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Drawing;
 using System.Xml.Linq;
@@ -7,16 +8,12 @@ namespace PRG.EVA01.SeaBattle.Models
 {
     public class Game
     {
-        private static int _nextId = ReadNextId();
-
-        #region Properties
         public int Id { get; set; }
         public virtual List<Boat> Boats { get; set; }
         public string PlayerName { get; set; }
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
         public bool IsOngoing { get; set; }
-        [NotMapped] // This excludes Clicklogger from the database.
         public List<Location> ClickLogger { get; set; }
 
         private int _boardSize;
@@ -26,6 +23,7 @@ namespace PRG.EVA01.SeaBattle.Models
             set 
             {
                 if (value < 2) _boardSize = 6;
+                else if (value > 69) _boardSize = 69;
                 else _boardSize = value;
             }
         }
@@ -48,13 +46,11 @@ namespace PRG.EVA01.SeaBattle.Models
             get { return _maximumAttempts; }
             set 
             {
-                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats;
+                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats; 
                 else _maximumAttempts = value; 
             }
         }
-        #endregion
 
-        #region Constructors
         public Game(){}
 
         public Game(string playerName, int boardSize, int amountOfStartingBoats, int maximumAttempts)
@@ -69,9 +65,8 @@ namespace PRG.EVA01.SeaBattle.Models
             this.IsOngoing = true;
             this.ClickLogger = new();
         }
-        #endregion
 
-        #region Methods
+        
         /// <summary>
         /// Takes the location, checks list for availability before adding the boat on that spot.
         /// </summary>
@@ -136,8 +131,7 @@ namespace PRG.EVA01.SeaBattle.Models
         /// </summary>
         /// <param name="letter"></param>
         /// <param name="number"></param>
-        /// <returns>Valid input? y/n</returns>
-        public bool InputChecker(string letter, string number)
+        public bool IsValidInput(string letter, string number)
         {
             int intNumber;
             try {intNumber = int.Parse(number);}
@@ -168,67 +162,28 @@ namespace PRG.EVA01.SeaBattle.Models
         }
 
         /// <summary>
-        /// Update the game state through a placeholder array of booleans.
+        /// Checks if the input location has not been attempted before, and updates the game state if true.
         /// </summary>
-        /// <param name="thisLocation">The location tied to to the pressed button.</param>
-        /// <param name="hitOrMiss"></param>
-        /// <returns>
-        /// FALSE if the location has been attempted before.
-        /// </returns>
-        public bool IsNewAttempt(Location thisLocation, bool hitOrMiss)
+        /// <param name="thisLocation">The attempted location.</param>
+        public bool IsValidAttempt(Location thisLocation)
         {
-            char letterToChar = Convert.ToChar(thisLocation.Letter);
-            int letterToInt = letterToChar - 65;
-            int numberToInt = int.Parse(thisLocation.Number) - 1; // No safety installed because this happens after InputChecker().
-
-            bool hasNotBeenClicked = UpdateRemainingAttempts(thisLocation); //needs to happen BEFORE the logger gets updated, hence variable instead of just returning the function's output.
-            return hasNotBeenClicked;
+            foreach (Location location in this.ClickLogger){
+                if (thisLocation.Equals(location)) return false;
+            }
+            
+            UpdateAttempts(thisLocation);
+            return true;  
         }
 
         /// <summary>
-        /// Update the ClickLogger placeholder.
+        /// Updates remaining attempts and adds the location to the list of attempts.
         /// </summary>
-        /// <param name="letter"></param>
-        /// <param name="number"></param>
-        /// <param name="hitOrMiss"></param>
-        //private void UpdateClickLogger(Location location, bool hitOrMiss)
-        //{
-            
-        //}
-        /// <summary>
-        /// If the given input hasn't been attempted before, then adjust the remaining attempts.
-        /// </summary>
-        /// <param name="letter"></param>
-        /// <param name="number"></param>
-        /// <returns>TRUE if the remaining attempts got updated. </returns>
-        private bool UpdateRemainingAttempts(Location thislocation)
+        private void UpdateAttempts(Location thislocation)
         {
-            foreach(Location location in this.ClickLogger)
-            {
-                if (thislocation.Equals(location))
-                {
-                    return false;
-                }
-            }
             AttemptsRemaining--;
             this.ClickLogger.Add(thislocation);
-            return true;
-        }
-        private static int ReadNextId()
-        {
-            string path = "NextId.txt";
-            if (!File.Exists(path)) File.WriteAllText(path, "1");
 
-            if (int.TryParse(File.ReadAllText(path), out int nextId)) return nextId;
-            else return 1;
-        }
 
-        private static void UpdateNextId()
-        {
-            _nextId++;
-            string lastIdString = _nextId.ToString();
-            File.WriteAllText("NextId.txt",lastIdString);
         }
-        #endregion
     }
 }

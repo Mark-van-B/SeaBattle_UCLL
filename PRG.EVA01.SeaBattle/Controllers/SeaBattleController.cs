@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PRG.EVA01.SeaBattle.Models;
 using System.Diagnostics.Metrics;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography.Xml;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -21,9 +23,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
         {
             _listOfGames = new();
             _context = context;
+            //_listOfGames.SetGamesList(_context.Game.ToList());
         }
 
-        #region Public IActionResults
         //
         // ==================================================================
         // Public IActionResults
@@ -48,8 +50,6 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns></returns>
         public IActionResult NewGame()
         {
-            // This makes the game setup form reappear in SeaBattle/Index.cshtml. If the StartNewGame() is called upon, only then will a new game start! 
-            //ViewBag.NewGame = true;
             return View();
         }
 
@@ -62,11 +62,11 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> NewGame(Game game)
         {
             _game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
-            _listOfGames.Update(_game);
+            _listOfGames.AddToList(_game);
             await LoadBoatsAsync();   
             _game.Boats.Sort(); // Sorted by both Letter and Number, using overriden Boat.Compare(). Source = https://stackoverflow.com/a/14161210
             await SaveGameIntoDbAsync(_game);
-            return RedirectToAction("ThrowBomb");
+            return RedirectToAction("ThrowBomb",_game.Id);
         }
 
         /// <summary>
@@ -90,7 +90,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             // Code for fetching the game out of _listOfGames, eventually Database
 
             _game = new($"Test: game with id = {id}", 6, 3, 10); // Placeholder, checks if the form actually works
-            _listOfGames.Update(_game); 
+            _listOfGames.AddToList(_game); 
             // no pont loading in boats in here!
             return RedirectToAction("ThrowBomb");
         }
@@ -103,7 +103,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// <returns>The updated game state to the View.</returns>
         public IActionResult ThrowBomb(string letter, string number, int id)
         {
-
+            //_game = GetGameById(id);
             Location thisLocation = new Location { Letter = letter, Number = number };
             string result = CheckBombingResult(letter, number, id);
             ViewBag.BombingResult = result;
@@ -129,9 +129,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             ViewBag.AmountOfSunkBoats = _game.CountSunkBoats();
             return View(_game);
         }
-        #endregion
-
-        #region Private Methods
+       
         //
         // ==================================================================
         // Private Methods:
@@ -164,9 +162,24 @@ namespace PRG.EVA01.SeaBattle.Controllers
 
 
             if (letter is null && number is null) return "";
-            else if (_game.InputChecker(letter, number) == false) return "Invalid attempt";
+            else if (!_game.IsValidInput(letter, number)) return "Invalid attempt";
             else return ResultOfAttemptAsync(thisLocation, gameId).Result;
         }
+
+        private Game FindGameInListById(List<Game> list, int id)
+        {
+            foreach (var game in list)
+            {
+                if (game.Id == id) return game;
+            }
+            return null;
+        }
+        private Game GetGameById(int id)
+        {
+            return _context.Games.Where(g => g.Id == id).FirstOrDefault();
+
+        }
+
 
         /// <summary>
         /// Pulls random coordinates from an API and assigns boats to them.
@@ -178,7 +191,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
             List<Task<HttpResponseMessage>> responses = new();
 
-            // Fills the list with requests.
+            // Fills the list with request-senders.
             for (int i = 0; i < _game.AmountOfBoats; i++)
             {
                 responses.Add(httpClient.GetAsync($"randomlocation/get/{_game.BoardSize}"));
@@ -215,7 +228,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
             string result = "";
             bool isThereABoat = _game.IsThereABoat(location);
 
-            if (_game.IsNewAttempt(location, isThereABoat))
+            if (_game.IsValidAttempt(location))
             {
                 if (isThereABoat)
                 {
@@ -233,10 +246,12 @@ namespace PRG.EVA01.SeaBattle.Controllers
             }
             else return "";
         }
-
+        /// <summary>
+        /// Saves the game into the database.
+        /// </summary>
         private async Task SaveGameIntoDbAsync(Game game)
         {
-            _context.Game.Add(game);
+            _context.Games.Add(game);
             await _context.SaveChangesAsync();
         }
 
@@ -261,10 +276,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
             if (letter is not null && number is not null)
             {
                 GameLog gamelog = new GameLog(gameId, _game.PlayerName, letter, number, result);
-                _context.GameLog.Add(gamelog);
+                _context.GameLogs.Add(gamelog);
                 await _context.SaveChangesAsync();
             }
         }
-        #endregion
     }
 }

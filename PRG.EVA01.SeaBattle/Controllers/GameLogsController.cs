@@ -21,7 +21,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         // GET: GameLogs
         public async Task<IActionResult> Index()
         {
-            return View(await _context.GameLog.ToListAsync());
+            return View(await _context.GameLogs.ToListAsync());
         }
 
         // GET: GameLogs/Details/5
@@ -32,7 +32,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 return NotFound();
             }
 
-            var gameLog = await _context.GameLog
+            var gameLog = await _context.GameLogs
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (gameLog == null)
             {
@@ -50,7 +50,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
                 return NotFound();
             }
 
-            var gameLog = await _context.GameLog
+            var gameLog = await _context.GameLogs
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (gameLog == null)
             {
@@ -65,10 +65,10 @@ namespace PRG.EVA01.SeaBattle.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var gameLog = await _context.GameLog.FindAsync(id);
+            var gameLog = await _context.GameLogs.FindAsync(id);
             if (gameLog != null)
             {
-                _context.GameLog.Remove(gameLog);
+                _context.GameLogs.Remove(gameLog);
             }
 
             await _context.SaveChangesAsync();
@@ -77,7 +77,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
 
         private bool GameLogExists(int id)
         {
-            return _context.GameLog.Any(e => e.Id == id);
+            return _context.GameLogs.Any(e => e.Id == id);
         }
     }
 }
