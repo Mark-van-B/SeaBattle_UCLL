@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace PRG.EVA01.SeaBattle.Services
 {
-    public class BoatsService : IBoatsService
+    public class BoatService : IBoatService
     {
         private readonly SeaBattleDbContext _context;
 
-        public BoatsService(SeaBattleDbContext context)
+        public BoatService(SeaBattleDbContext context)
         {
             _context = context;
         }

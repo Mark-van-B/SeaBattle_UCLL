@@ -26,9 +26,25 @@ body {
     margin-bottom: 60px;
 }
 
-/**/
-/*      Grid layout of Index.cshtml */
-/**/
+/*===============================================*/
+/*      Layout Database Charts      */
+/*===============================================*/
+
+/*.data-wrapper{
+    display: grid;
+    grid-template-columns: 0.25fr 3fr 0.25fr;
+    width: 80%;
+    justify-content: center;
+}
+
+.data-wrapper table{
+    grid-column: 2;
+}
+*/
+
+/*===============================================*/
+/*      Grid layout of SeaBattle/Index.cshtml   */
+/*===============================================*/
 
 
 #SeaBattleIndex {
@@ -69,9 +85,9 @@ body {
 
 
 
-/**/
+/*===============================================*/
 /*      Button customisation */
-/**/
+/*===============================================*/
 
 #StartGame {
     padding: 4px;
@@ -94,9 +110,9 @@ body {
 
 #BackToMenu {
 }
-/**/
+/*===============================================*/
 /*      Grid layout of ThrowBomb.cshtml */
-/**/
+/*===============================================*/
 
 
 #MainGrid {

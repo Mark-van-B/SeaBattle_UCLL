@@ -6,6 +6,7 @@
 
 <h1>Game Logs</h1>
 
+<div class ="data-wrapper">
 <table class="table">
     <thead>
         <tr>
@@ -31,31 +32,33 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.GameId)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PlayerName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.LocationLetter)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.LocationNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Result)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CreatedOn)
-            </td>
-            <td>
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GameId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.PlayerName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LocationLetter)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LocationNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Result)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                @* <td> *@
+                @*     <a asp-action="Details" asp-route-id="@item.Id">Details</a> | *@
+                @*     <a asp-action="Delete" asp-route-id="@item.Id">Delete</a> *@
+                @* </td> *@
+            </tr>
+        }
     </tbody>
 </table>
+</div>
