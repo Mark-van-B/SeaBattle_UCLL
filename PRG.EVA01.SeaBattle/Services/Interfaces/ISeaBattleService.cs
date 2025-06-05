@@ -5,17 +5,17 @@ namespace PRG.EVA01.SeaBattle.Services.Interfaces
 {
     public interface ISeaBattleService
     {
-        Task<bool> CheckForExistingGames();
-        Task<Game> CreateNewGameAsync(NewGameViewModel model);
-        Task SaveGameIntoDbAsync(Game game);
-        Task<ContinueGameResult> ContinueGameAsync(int id);
-        Task<ThrowBombViewModel> ProcessThrownBombAsync(int gameID, string letter, string number);
-        string SetGameBoardSize(int size);
+        double CalculateScore(Game game);
         string CheckBombingResult(Game game, string letter, string number);
-        Task<string> ResultOfAttemptAsync(Location location, Game game);
-        Task SubmitGameLogAsync(string letter, string number, string result, Game game);
+        Task<bool> CheckForExistingGames();
+        Task<ContinueGameResult> ContinueGameAsync(int id);
+        Task<Game> CreateNewGameAsync(NewGameViewModel model);
         Task<EndGameViewModel> GetEndGameViewModelAsync(int id);
         Task<Game> GetGameByIdAsync(int id);
-        double CalculateScore(Game game);
+        Task<ThrowBombViewModel> ProcessThrownBombAsync(int gameID, string letter, string number);
+        Task<string> ResultOfAttemptAsync(Location location, Game game);
+        Task SaveGameIntoDbAsync(Game game);
+        string SetGameBoardSize(int size);
+        Task SubmitGameLogAsync(string letter, string number, string result, Game game);
     }
 }
