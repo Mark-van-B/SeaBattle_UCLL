@@ -27,7 +27,7 @@ namespace PRG.EVA01.SeaBattle.Controllers
         /// </summary>
         public async Task<IActionResult> Index()
         {
-            bool thereAreGames = await _service.CheckForExistingGames();
+            bool thereAreGames = await _service.AreThereExistingGames();
             if (!thereAreGames) return RedirectToAction("NewGame");
             else return View();
         }
