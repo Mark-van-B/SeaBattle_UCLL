@@ -15,9 +15,9 @@ namespace PRG.EVA01.SeaBattle.Services
             _context = context;
         }
 
-        public IEnumerable<LocationViewModel> GetLocations()
+        public IEnumerable<IndexViewModel> GetLocations()
         {
-            return _context.Locations.Select(log => new LocationViewModel
+            return _context.Locations.Select(log => new IndexViewModel
             {
                 Id = log.Id,
                 Letter = log.Letter,

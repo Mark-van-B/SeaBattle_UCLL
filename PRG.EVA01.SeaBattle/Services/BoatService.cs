@@ -2,6 +2,7 @@
 using PRG.EVA01.SeaBattle.Models;
 using PRG.EVA01.SeaBattle.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using PRG.EVA01.SeaBattle.ViewModels.Boats;
 
 namespace PRG.EVA01.SeaBattle.Services
 {
@@ -13,29 +14,22 @@ namespace PRG.EVA01.SeaBattle.Services
         {
             _context = context;
         }
-        public async Task<Boat> GetBoatByIdAsync(int id)
+        public async Task<List<IndexViewModel>> GetBoatsAsync()
         {
-            return await _context.Boats.FindAsync(id);
-        }
-        public async Task<List<Boat>> GetBoatsAsync()
-        {
-            return await _context.Boats
-                .Include(b => b.Location)  // Include related Location data
-                .ToListAsync();
-        }
-        public async void DeleteBoatByIdAsync(int id)
-        {
-            _context.Boats.Remove(await GetBoatByIdAsync(id));
-            await _context.SaveChangesAsync();
-        }
-        public async void UpdateBoatAsync(Boat boat)
-        {
-            if (boat == null)
+            return await _context.Boats.Select(x => new IndexViewModel
             {
-                throw new ArgumentNullException(nameof(boat), "Boat cannot be null.");
-            }
-            _context.Boats.Update(boat);
-            await _context.SaveChangesAsync();
+                Id = x.Id,
+                Location = x.Location,
+                GameId = x.GameId,
+                LocationId = x.LocationId,
+                Status = x.Status
+            }).ToListAsync();
+
+
+            //.Include(b => b.Location)  // Include related Location data
+            //.ToListAsync();
         }
+        
+        
     }
 }

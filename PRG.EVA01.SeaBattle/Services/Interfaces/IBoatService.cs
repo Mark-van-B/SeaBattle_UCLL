@@ -1,13 +1,13 @@
 ﻿using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.ViewModels.Boats;
 
 namespace PRG.EVA01.SeaBattle.Services.Interfaces
 {
     public interface IBoatService
     {
-        Task<Boat> GetBoatByIdAsync(int id);
-        Task<List<Boat>> GetBoatsAsync();
-        void DeleteBoatByIdAsync(int id);
-        void UpdateBoatAsync(Boat boat);
+        
+        Task<List<IndexViewModel>> GetBoatsAsync();
+       
 
     }
 }
