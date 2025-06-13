@@ -44,7 +44,7 @@ namespace PRG.EVA01.SeaBattle.Services
             else return ResultOfAttemptAsync(thisLocation, game).Result;
         }
 
-        public async Task<bool> CheckForExistingGames()
+        public async Task<bool> AreThereExistingGames()
         {
             return await _context.Games.AnyAsync();
             
