@@ -44,7 +44,7 @@ namespace PRG.EVA01.SeaBattle.Services
             else return ResultOfAttemptAsync(thisLocation, game).Result;
         }
 
-        public async Task<bool> CheckForExistingGames()
+        public async Task<bool> AreThereExistingGames()
         {
             return await _context.Games.AnyAsync();
             
@@ -59,7 +59,7 @@ namespace PRG.EVA01.SeaBattle.Services
             {
                 result.ModelErrors.Add("id", $"No game found with ID {id}");
             }
-            if (!game.IsOngoing)
+            else if (!game.IsOngoing)
             {
                 result.ModelErrors.Add("id", $"Game with ID {id} has already ended");
                 return result;

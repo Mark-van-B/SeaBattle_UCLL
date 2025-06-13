@@ -2,7 +2,7 @@
 
 namespace PRG.EVA01.SeaBattle.Services.Interfaces
 {
-    public interface IBoatsService
+    public interface IBoatService
     {
         Task<Boat> GetBoatByIdAsync(int id);
         Task<List<Boat>> GetBoatsAsync();

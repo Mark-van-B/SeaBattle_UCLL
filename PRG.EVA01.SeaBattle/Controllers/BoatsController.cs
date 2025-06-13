@@ -15,8 +15,8 @@ namespace PRG.EVA01.SeaBattle.Controllers
         //{
         //    _context = context;
         //}
-        private readonly IBoatsService _boatsService;
-        public BoatsController(IBoatsService boatsService)
+        private readonly IBoatService _boatsService;
+        public BoatsController(IBoatService boatsService)
         {
             _boatsService = boatsService;
         }

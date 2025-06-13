@@ -1,0 +1,63 @@
+﻿@model IEnumerable<PRG.EVA01.SeaBattle.ViewModels.Games.IndexViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartedPlayingOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsOngoing)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BoardSize)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AmountOfBoats)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AttemptsRemaining)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaximumAttempts)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartedPlayingOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsOngoing)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BoardSize)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AmountOfBoats)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AttemptsRemaining)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaximumAttempts)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

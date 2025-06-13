@@ -1,5 +1,6 @@
 ﻿using PRG.EVA01.SeaBattle.Models;
 using PRG.EVA01.SeaBattle.Services.Interfaces;
+using PRG.EVA01.SeaBattle.ViewModels.Games;
 
 namespace PRG.EVA01.SeaBattle.Services
 {
@@ -12,9 +13,22 @@ namespace PRG.EVA01.SeaBattle.Services
             _context = context;
         }
 
-        public IEnumerable<Game> GetGames() 
+        public IEnumerable<IndexViewModel> GetGames() 
         {
-            return _context.Games;
+            return _context.Games
+                .Select(log => new IndexViewModel
+                {
+                    Id = log.Id,
+                    Boats = log.Boats,
+                    PlayerName = log.PlayerName,
+                    StartedPlayingOn = log.StartedPlayingOn,
+                    AttemptsRemaining = log.AttemptsRemaining,
+                    IsOngoing = log.IsOngoing,
+                    ClickLogger = log.ClickLogger,
+                    BoardSize = log.BoardSize,
+                    AmountOfBoats = log.AmountOfBoats,
+                    MaximumAttempts = log.MaximumAttempts
+                }).ToList();
         }
     }
 }
