@@ -50,11 +50,9 @@ namespace PRG.EVA01.SeaBattle.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> NewGame([Bind("PlayerName, BoardSize, AmountOfBoats, MaximumAttempts")]NewGameViewModel model)
         {
-            
-            //_game = new(game.PlayerName, game.BoardSize, game.AmountOfBoats, game.MaximumAttempts);
             if (!ModelState.IsValid) return View(model);
 
-            var game = await _service.CreateNewGameAsync(model);
+            var game = await _service.CreateNewGameAsync(model); //async because of the location get-requests
             return RedirectToAction("ThrowBomb",new { id = game.Id });
         }
 
@@ -100,7 +98,10 @@ namespace PRG.EVA01.SeaBattle.Controllers
             var viewModel = await _service.ProcessThrownBombAsync(id, letter, number);
 
             if (viewModel == null) return NotFound();
-            if (!viewModel.Game.IsOngoing) return RedirectToAction("Endgame", viewModel.Game);
+            if (!viewModel.Game.IsOngoing)
+            {
+                return RedirectToAction("Endgame", viewModel.Game);
+            }
           
             return View(viewModel);
         }

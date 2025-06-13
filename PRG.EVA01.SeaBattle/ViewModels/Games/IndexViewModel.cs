@@ -14,6 +14,8 @@ namespace PRG.EVA01.SeaBattle.ViewModels.Games
         public DateTime StartedPlayingOn { get; set; }
         [Display(Name = "Is ongoing")]
         public bool IsOngoing { get; set; }
+        [Display(Name = "Game Status")]
+        public string EndResult { get; set; }
         public List<Location> ClickLogger { get; set; }
         [Display(Name = "Board size")]
         public int BoardSize { get; set; }
