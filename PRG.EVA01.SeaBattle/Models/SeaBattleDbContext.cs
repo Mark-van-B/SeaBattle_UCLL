@@ -35,7 +35,7 @@ public partial class SeaBattleDbContext : DbContext
     public DbSet<PRG.EVA01.SeaBattle.Models.Game> Games { get; set; } = default!;
     public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLogs { get; set; } = default!;
 
-public DbSet<PRG.EVA01.SeaBattle.ViewModels.Locations.LocationViewModel> LocationViewModel { get; set; } = default!;
+public DbSet<PRG.EVA01.SeaBattle.ViewModels.Locations.IndexViewModel> LocationViewModel { get; set; } = default!;
 }
 
    

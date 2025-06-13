@@ -5,6 +5,6 @@ namespace PRG.EVA01.SeaBattle.Services.Interfaces
 {
     public interface ILocationService
     {
-        IEnumerable<LocationViewModel> GetLocations();
+        IEnumerable<IndexViewModel> GetLocations();
     }
 }
