@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using PRG.EVA01.SeaBattle.Models;
+using PRG.EVA01.SeaBattle.ViewModels.Locations;
 
 namespace PRG.EVA01.SeaBattle.Models;
 
@@ -33,6 +34,8 @@ public partial class SeaBattleDbContext : DbContext
     public DbSet<PRG.EVA01.SeaBattle.Models.Location> Locations { get; set; } = default!;
     public DbSet<PRG.EVA01.SeaBattle.Models.Game> Games { get; set; } = default!;
     public DbSet<PRG.EVA01.SeaBattle.Models.GameLog> GameLogs { get; set; } = default!;
+
+public DbSet<PRG.EVA01.SeaBattle.ViewModels.Locations.LocationViewModel> LocationViewModel { get; set; } = default!;
 }
 
    
