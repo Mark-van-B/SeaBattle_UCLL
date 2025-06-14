@@ -4,7 +4,6 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
 
 @{
     // Check if there is an error message in ViewBag["error"]
@@ -18,6 +17,15 @@
     </div>
 }
 
+<style>
+    thead, th {
+        position: sticky;
+        top: 0;
+        background: white;
+    }
+</style>
+
+<h1>Boats</h1>
 @* <p> *@
 @*     <a asp-action="Create">Create New</a> 
 </p>*@
@@ -35,7 +43,7 @@
                 @Html.DisplayNameFor(model => model.Status)
             </th>
             <th>
-                LocationInfo
+                Location Info
             </th>
             <th></th>
         </tr>
