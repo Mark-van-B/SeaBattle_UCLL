@@ -49,10 +49,10 @@ namespace PRG.EVA01.SeaBattle.Services
             return await _context.Games.AnyAsync();
             
         }
-
-        public async Task<ContinueGameResult> ContinueGameAsync(int id)
+        
+        public async Task<ResultOfContinueGame> ContinueGameAsync(int id)
         {
-            var result = new ContinueGameResult();
+            var result = new ResultOfContinueGame();
             Game game = await _context.Games.FindAsync(id);
 
             if (game is null)
