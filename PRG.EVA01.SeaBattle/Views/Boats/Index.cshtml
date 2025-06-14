@@ -18,6 +18,14 @@
     </div>
 }
 
+<style>
+    thead, th {
+        position: sticky;
+        top: 0;
+        background: white;
+    }
+</style>
+
 @* <p> *@
 @*     <a asp-action="Create">Create New</a> 
 </p>*@
@@ -35,7 +43,7 @@
                 @Html.DisplayNameFor(model => model.Status)
             </th>
             <th>
-                LocationInfo
+                Location Info
             </th>
             <th></th>
         </tr>
