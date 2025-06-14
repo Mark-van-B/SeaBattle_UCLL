@@ -7,7 +7,7 @@ namespace PRG.EVA01.SeaBattle.ViewModels.GameLogs
     {
         public int Id { get; set; }
         public int GameId { get; set; }
-        public virtual Game Game { get; set; }
+        public Game Game { get; set; }
 
         [Display(Name = "Player Name")]
         public string PlayerName { get; set; }

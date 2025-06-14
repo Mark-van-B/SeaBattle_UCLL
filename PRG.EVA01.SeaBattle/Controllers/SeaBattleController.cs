@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using PRG.EVA01.SeaBattle.Models;
@@ -28,8 +29,8 @@ namespace PRG.EVA01.SeaBattle.Controllers
         public async Task<IActionResult> Index()
         {
             bool thereAreGames = await _service.AreThereExistingGames();
-            if (!thereAreGames) return RedirectToAction("NewGame");
-            else return View();
+            if (thereAreGames) return View(); 
+            else return RedirectToAction("NewGame");
         }
 
         /// <summary>

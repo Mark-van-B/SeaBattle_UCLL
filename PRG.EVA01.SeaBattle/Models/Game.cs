@@ -9,7 +9,7 @@ namespace PRG.EVA01.SeaBattle.Models
     public class Game
     {
         public int Id { get; set; }
-        public virtual ICollection<Boat> Boats { get; set; }
+        public ICollection<Boat> Boats { get; set; }
         public string PlayerName { get; set; }
         public DateTime StartedPlayingOn { get; set; }
         public int AttemptsRemaining { get; set; }
@@ -61,7 +61,7 @@ namespace PRG.EVA01.SeaBattle.Models
             this.BoardSize = boardSize;
             this.AmountOfBoats = amountOfStartingBoats;
             this.MaximumAttempts = maximumAttempts;
-            this.AttemptsRemaining = maximumAttempts;
+            this.AttemptsRemaining = this.MaximumAttempts;
             this.IsOngoing = true;
             this.ClickLogger = new();
         }

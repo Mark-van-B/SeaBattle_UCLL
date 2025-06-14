@@ -8,7 +8,7 @@ namespace PRG.EVA01.SeaBattle.Services.Interfaces
         double CalculateScore(Game game);
         string CheckBombingResult(Game game, string letter, string number);
         Task<bool> AreThereExistingGames();
-        Task<ContinueGameResult> ContinueGameAsync(int id);
+        Task<ResultOfContinueGame> ContinueGameAsync(int id);
         Task<Game> CreateNewGameAsync(NewGameViewModel model);
         Task<EndGameViewModel> GetEndGameViewModelAsync(int id);
         Task<Game> GetGameByIdAsync(int id);
