@@ -164,42 +164,6 @@ namespace PRG.EVA01.SeaBattle.Models
         }
 
         /// <summary>
-        /// Pulls random coordinates from an API and assigns boats to them.
-        /// </summary>
-        /// <returns>The promise that there'll be boats assigned to the locations</returns>
-        public async Task LoadBoatsAsync()
-        {
-            HttpClient httpClient = new HttpClient();
-            httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
-            List<Task<HttpResponseMessage>> responses = new();
-
-            // Fills the list with request-senders.
-            for (int i = 0; i < AmountOfBoats; i++)
-            {
-                responses.Add(httpClient.GetAsync($"randomlocation/get/{BoardSize}"));
-            }
-
-            // once the list is filled, make the GET-requests all at once before continuing.
-            foreach (Task<HttpResponseMessage> response in responses)
-            {
-                HttpResponseMessage responseMessage = await response;
-                Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
-
-                // This weeds out any duplicates by getting a new value for it.
-                if (HasAddedBoat(location) == false)
-                {
-                    do
-                    {
-                        Task<HttpResponseMessage> newResponse = httpClient.GetAsync($"randomlocation/get/{BoardSize}");
-                        HttpResponseMessage newResponseMessage = await newResponse;
-                        location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
-
-                    } while (HasAddedBoat(location) == false);
-                }
-            }
-        }
-
-        /// <summary>
         /// Sets the status of the given boat to "Sunk".
         /// </summary>
         /// <param name="boat">The boat that has been sunk.</param>

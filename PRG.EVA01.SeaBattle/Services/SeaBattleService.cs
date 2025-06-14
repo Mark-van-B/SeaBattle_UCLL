@@ -71,7 +71,9 @@ namespace PRG.EVA01.SeaBattle.Services
         public async Task<Game> CreateNewGameAsync(NewGameViewModel model)
         {
             var game = new Game(model.PlayerName, model.BoardSize, model.AmountOfBoats, model.MaximumAttempts);
-            await game.LoadBoatsAsync();
+            await LoadBoatsAsync(game);
+
+            // I like my lists sorted, also looks clean in the Cheat Sheet!
             game.Boats = game.Boats
                 .OrderBy(boat => boat.Location.Letter)
                 .ThenBy(Boat => Boat.Location.Number)
@@ -110,6 +112,43 @@ namespace PRG.EVA01.SeaBattle.Services
                 .FirstOrDefault(g => g.Id == id);
         }
 
+        /// <summary>
+        /// Pulls random coordinates from an API and assigns boats to them.
+        /// </summary>
+        /// <returns>The promise that there'll be boats assigned to the locations</returns>
+        public async Task LoadBoatsAsync(Game game)
+        {
+            HttpClient httpClient = new HttpClient();
+            httpClient.BaseAddress = new Uri("https://mgp32-api.azurewebsites.net");
+            List<Task<HttpResponseMessage>> responses = new();
+
+            // Fills the list with request-senders.
+            for (int i = 0; i < game.AmountOfBoats; i++)
+            {
+                responses.Add(httpClient.GetAsync($"randomlocation/get/{game.BoardSize}"));
+            }
+
+            // once the list is filled, make the GET-requests all at once before continuing.
+            foreach (Task<HttpResponseMessage> response in responses)
+            {
+                HttpResponseMessage responseMessage = await response;
+                Location location = await responseMessage.Content.ReadFromJsonAsync<Location>();
+
+                // This weeds out any duplicates by getting a new value for it.
+                if (game.HasAddedBoat(location) == false)
+                {
+                    do
+                    {
+                        Task<HttpResponseMessage> newResponse = httpClient.GetAsync($"randomlocation/get/{game.BoardSize}");
+                        HttpResponseMessage newResponseMessage = await newResponse;
+                        location = await newResponseMessage.Content.ReadFromJsonAsync<Location>();
+
+                    } while (game.HasAddedBoat(location) == false);
+                }
+            }
+        }
+
+
         public async Task<ThrowBombViewModel> ProcessThrownBombAsync(int id, string letter, string number)
         {
             Location thisLocation = new Location { Letter = letter, Number = number };
@@ -137,6 +176,8 @@ namespace PRG.EVA01.SeaBattle.Services
             };
 
         }
+
+
 
         /// <summary>
         /// Checks if the location hasn't been attempted before and logs the result if true.
