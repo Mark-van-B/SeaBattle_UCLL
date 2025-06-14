@@ -6,13 +6,14 @@ namespace PRG.EVA01.SeaBattle.ViewModels.Games
 {
     public class IndexViewModel
     {
+        [Display(Name = "ID")]
         public int Id { get; set; }
         public virtual ICollection<Boat> Boats { get; set; }
         [Display(Name ="Player name")]
         public string PlayerName { get; set; }
         [Display(Name = "Started playing on")]
         public DateTime StartedPlayingOn { get; set; }
-        [Display(Name = "Is ongoing")]
+        [Display(Name = "Ongoing")]
         public bool IsOngoing { get; set; }
         [Display(Name = "Game Status")]
         public string EndResult { get; set; }
