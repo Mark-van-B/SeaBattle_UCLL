@@ -5,6 +5,7 @@ namespace PRG.EVA01.SeaBattle.ViewModels.GameLogs
 {
     public class IndexViewModel
     {
+        [Display(Name = "ID")]
         public int Id { get; set; }
         [Display(Name = "Game ID")]
         public int GameId { get; set; }

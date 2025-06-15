@@ -24,6 +24,7 @@ namespace PRG.EVA01.SeaBattle.Services
             double fleetSize = game.AmountOfBoats;
             double maxAttempts = game.MaximumAttempts;
 
+            // This is a placeholder formula, there's currently no leaderboard anyway.
             return Math.Round((gridSize + fleetSize) * 1000 / maxAttempts);
         }
 
@@ -44,7 +45,7 @@ namespace PRG.EVA01.SeaBattle.Services
             else return ResultOfAttemptAsync(thisLocation, game).Result;
         }
 
-        public async Task<bool> AreThereExistingGames()
+        public async Task<bool> AreThereExistingGamesAsync()
         {
             return await _context.Games.AnyAsync();
             
@@ -148,7 +149,9 @@ namespace PRG.EVA01.SeaBattle.Services
             }
         }
 
-
+        /// <summary>
+        /// Takes the user-selected Location and associated game, checks the result, checks whether the game is over, and updates/saves the game accordingly.
+        /// </summary>
         public async Task<ThrowBombViewModel> ProcessThrownBombAsync(int id, string letter, string number)
         {
             Location thisLocation = new Location { Letter = letter, Number = number };
@@ -160,6 +163,7 @@ namespace PRG.EVA01.SeaBattle.Services
 
             if (game is null) return null;
             string result = CheckBombingResult(game, letter, number);
+
 
             if (game.AttemptsRemaining == 0 || game.CountSunkBoats() == game.AmountOfBoats)
             {
