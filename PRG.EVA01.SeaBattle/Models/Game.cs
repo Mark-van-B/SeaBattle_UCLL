@@ -46,7 +46,8 @@ namespace PRG.EVA01.SeaBattle.Models
             get { return _maximumAttempts; }
             set 
             {
-                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats; 
+                if (value < AmountOfBoats) _maximumAttempts = AmountOfBoats;
+                else if (value > BoardSize * BoardSize) _maximumAttempts = BoardSize * BoardSize;
                 else _maximumAttempts = value; 
             }
         }
