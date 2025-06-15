@@ -9,7 +9,7 @@ namespace PRG.EVA01.SeaBattle.Models
         Active,
         Sunk
     }
-    public class Boat : IComparable
+    public class Boat
     {
         public int Id { get; set; }
 
