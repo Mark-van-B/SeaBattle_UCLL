@@ -255,6 +255,5 @@ namespace PRG.EVA01.SeaBattle.Services
                 await _context.SaveChangesAsync();
             }
         }
-
     }
 }
